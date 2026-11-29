@@ -87,6 +87,15 @@ describe("media listings read from stored rows", () => {
     expect(ntuc?.year).toBe(2009);
     expect(ntuc?.month).toBe(1);
 
+    const story = listed.find((item) => item.id === "preview-abscbn-2027-fire-sheep");
+    expect(story?.year).toBe(2027);
+    expect(story?.month).toBe(11);
+    expect(story?.displayDate).toBe("28 Nov 2026");
+    expect(story?.outlet).toBe("ABS-CBN News");
+    expect(story?.author).toBe("Gretchen Fullido");
+    expect(story?.imageUrl).toContain("od2-image-api.abs-cbn.com");
+    expect(assemblePublishedArticles([story!]).filter((item) => item.id === story!.id)).toHaveLength(1);
+
     const extravaganza = assemblePublishedArticles([
       row({
         id: "blob-doc-216",

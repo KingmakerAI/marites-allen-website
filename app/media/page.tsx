@@ -59,8 +59,8 @@ export default async function MediaPage({
     return {
       year: a.year,
       m: a.month,
-      month: a.month ? monthName(a.month) : String(a.year),
-      outlet: a.outlet,
+      month: a.displayDate || (a.month ? monthName(a.month) : String(a.year)),
+      outlet: a.author && a.author !== "Marites Allen" ? `${a.outlet} · ${a.author}` : a.outlet,
       quote: a.title || a.excerpt,
       cta: a.ctaLabel,
       url: a.externalUrl || `/articles/${a.slug}`,
@@ -69,7 +69,8 @@ export default async function MediaPage({
       slug: a.slug,
       placeholder: a.tags.includes("placeholder"),
       day: 0,
-      kind: "story" as const
+      kind: "story" as const,
+      imageUrl: a.imageUrl
     };
   });
   const seenTitles = new Set(press.map((item) => normalizeStoryTitle(item.quote)));

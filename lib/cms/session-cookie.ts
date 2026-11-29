@@ -3,7 +3,7 @@ export const SESSION_MAX_AGE = 604800;
 
 const DEV_SESSION_SECRET = "ma-admin-session-dev";
 
-export type SessionClaims = { id: string; email: string; exp: number };
+export type SessionClaims = { id: string; email: string; exp: number; ephemeral?: boolean };
 
 export class SessionSecretError extends Error {
   constructor() {
@@ -68,6 +68,7 @@ export async function readSessionCookie(value: string, options?: { allowExpired?
   try {
     const claims = JSON.parse(new TextDecoder().decode(decodeBase64Url(body))) as SessionClaims;
     if (!claims || typeof claims.id !== "string" || typeof claims.email !== "string" || typeof claims.exp !== "number") return null;
+    if (claims.ephemeral !== undefined && typeof claims.ephemeral !== "boolean") return null;
     if (!options?.allowExpired && claims.exp <= Date.now()) return null;
     return claims;
   } catch {

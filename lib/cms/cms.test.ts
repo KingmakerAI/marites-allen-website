@@ -323,6 +323,13 @@ describe("cms repository", () => {
     expect((await resolveSessionUser(store, cookie, "ephemeral"))?.email).toBe("maritesallen@gmail.com");
     expect(await resolveSessionUser(store, cookie, "file")).toBeNull();
     expect(await resolveSessionUser(store, cookie, "blob")).toBeNull();
+    const fallback = await signSessionCookie({
+      id: "missing-row",
+      email: "maritesallen@gmail.com",
+      exp: Date.now() + 60_000,
+      ephemeral: true
+    });
+    expect((await resolveSessionUser(store, fallback, "blob"))?.email).toBe("maritesallen@gmail.com");
   });
 
   it("creates owner logins and lets them change or reset a password", async () => {

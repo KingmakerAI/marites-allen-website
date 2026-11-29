@@ -28,6 +28,7 @@ export type PressItem = {
   placeholder?: boolean;
   kind?: "story" | "video";
   youtubeId?: string | null;
+  imageUrl?: string;
 };
 
 function chipStyle(active: boolean): CSSProperties {
@@ -60,7 +61,7 @@ function PressCard({ item }: { item: PressItem }) {
     display: "flex",
     flexWrap: "wrap" as const,
     gap: 14,
-    alignItems: "baseline" as const,
+    alignItems: item.imageUrl ? "center" : "baseline",
     background: "#fffdf8",
     border: "1px solid rgba(20,61,49,0.1)",
     borderRadius: 14,
@@ -69,7 +70,22 @@ function PressCard({ item }: { item: PressItem }) {
   };
   const body = (
     <>
-      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold-ink)", minWidth: 56 }}>{item.month}</span>
+      {item.imageUrl ? (
+        // Publisher CDN photo. next/image would proxy a host we do not control.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={item.imageUrl}
+          alt=""
+          width={160}
+          height={106}
+          loading="lazy"
+          decoding="async"
+          style={{ width: 160, height: 106, objectFit: "cover", borderRadius: 10, flex: "0 0 auto" }}
+        />
+      ) : null}
+      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold-ink)", minWidth: item.month.length > 6 ? 108 : 56, whiteSpace: "nowrap" }}>
+        {item.month}
+      </span>
       <span style={{ flex: "1 1 340px", minWidth: 220 }}>
         {item.category ? (
           <span
