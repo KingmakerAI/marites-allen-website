@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { hashPassword, hashToken, newId, newResetCode, newToken, nowIso, verifyPassword } from "./crypto";
 import { readSessionCookie, SESSION_COOKIE, SESSION_MAX_AGE, signSessionCookie } from "./session-cookie";
-import { mutateStore, mutateStoreIfChanged, persistenceMode, readStore, type PersistenceMode, type StoreData } from "./store";
+import { isStorageFailure, mutateStore, mutateStoreIfChanged, persistenceMode, readStore, type PersistenceMode, type StoreData } from "./store";
 import type { AdminRole, AdminUser } from "./types";
 
 export { SESSION_COOKIE };
@@ -54,7 +54,8 @@ async function sharedLimit(key: string, limit: number, windowMs: number) {
   const now = Date.now();
   return mutateStore((store) => {
     store.bootstrap = store.bootstrap || {};
-    const attempts = (store.bootstrap.attempts || []).filter((row) => row.resetAt > now);
+    const storedAttempts = store.bootstrap.attempts;
+    const attempts = (Array.isArray(storedAttempts) ? storedAttempts : []).filter((row) => row.resetAt > now);
     let row = attempts.find((item) => item.key === key);
     if (!row) {
       row = { key, count: 0, resetAt: now + windowMs };
@@ -69,7 +70,13 @@ async function sharedLimit(key: string, limit: number, windowMs: number) {
 
 export async function rateLimitLogin(key: string, limit = 5, windowMs = 15 * 60 * 1000) {
   if (persistenceMode() === "ephemeral") return memoryLimit(loginAttempts, key, limit, windowMs);
-  return sharedLimit(`login:${key}`, limit, windowMs);
+  try {
+    return await sharedLimit(`login:${key}`, limit, windowMs);
+  } catch (err) {
+    // Counting attempts rewrites the whole CMS file. A rejected Blob write must not turn sign-in into HTTP 500.
+    if (!isStorageFailure(err)) throw err;
+    return memoryLimit(loginAttempts, key, limit, windowMs);
+  }
 }
 
 export async function rateLimitReset(key: string, limit = 5, windowMs = 15 * 60 * 1000) {
@@ -105,23 +112,34 @@ export async function createSession(userId: string, remember = false) {
       }
     });
   };
-  if (mode === "ephemeral") {
-    const { allowEphemeralWrites, endEphemeralWrites } = await import("./store");
-    allowEphemeralWrites();
-    try {
+  let ephemeral = false;
+  try {
+    if (mode === "ephemeral") {
+      const { allowEphemeralWrites, endEphemeralWrites } = await import("./store");
+      allowEphemeralWrites();
+      try {
+        await write();
+      } finally {
+        endEphemeralWrites();
+      }
+    } else {
       await write();
-    } finally {
-      endEphemeralWrites();
     }
-  } else {
-    await write();
+  } catch (err) {
+    if (!isStorageFailure(err)) throw err;
+    // The password was already accepted. Keep a signed cookie when the session row cannot be stored.
+    ephemeral = true;
   }
   // On ephemeral /tmp, fall back to email from the in-memory read if write was skipped.
   if (!email) {
-    const store = await readStore();
-    email = store.adminUsers.find((u) => u.id === userId)?.email || "";
+    try {
+      const store = await readStore();
+      email = store.adminUsers.find((u) => u.id === userId)?.email || "";
+    } catch (err) {
+      if (!isStorageFailure(err)) throw err;
+    }
   }
-  const token = await signSessionCookie({ id, email, exp });
+  const token = await signSessionCookie({ id, email, exp, ...(ephemeral ? { ephemeral: true } : {}) });
   return { token, expiresAt, remember };
 }
 
@@ -162,7 +180,7 @@ export async function resolveSessionUser(
     const user = store.adminUsers.find((u) => u.id === session.userId);
     return user ? publicUser(user) : null;
   }
-  if (mode !== "ephemeral") return null;
+  if (mode !== "ephemeral" && !claims.ephemeral) return null;
   const user = store.adminUsers.find((u) => u.email.toLowerCase() === claims.email.toLowerCase());
   return user ? publicUser(user) : null;
 }

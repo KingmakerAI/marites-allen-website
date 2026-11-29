@@ -30,10 +30,52 @@ export function applyMediaFixes(stored: Article[]): Article[] {
   return fixed;
 }
 
-/** Stored rows, corrected, then archive and researched items that are not already there. */
+const ABS_CBN_2027_URL =
+  "https://www.abs-cbn.com/lifestyle/people-culture-events/2026/11/28/year-of-the-fire-sheep-feng-shui-queen-marites-allen-reveals-luckiest-zodiac-signs-for-2027-1603";
+const ABS_CBN_2027_PHOTO =
+  "https://od2-image-api.abs-cbn.com/prod/2026112808110/ddea16ad68095a41c13604f07f7632894ee425545f69325757803d0b70d65242.jpg?w=1200&h=800";
+const ABS_CBN_2027_TITLE =
+  "Year of the Fire Sheep: Feng Shui Queen Marites Allen reveals luckiest zodiac signs for 2027";
+
+/** In memory only. A preview of this code shows it; nothing here is written to the store. */
+export function absCbn2027Story(): Article {
+  return {
+    id: "preview-abscbn-2027-fire-sheep",
+    slug: "preview-abscbn-2027-fire-sheep",
+    title: ABS_CBN_2027_TITLE,
+    excerpt: ABS_CBN_2027_TITLE,
+    body: `<p>${ABS_CBN_2027_TITLE}</p>`,
+    featuredImageId: null,
+    author: "Gretchen Fullido",
+    categoryId: "cat-press",
+    tags: [],
+    outlet: "ABS-CBN News",
+    externalUrl: ABS_CBN_2027_URL,
+    ctaLabel: "Read",
+    year: 2027,
+    month: 11,
+    status: "published",
+    publishedAt: "2026-11-28T00:00:00.000Z",
+    seoTitle: ABS_CBN_2027_TITLE.slice(0, 70),
+    seoDescription: ABS_CBN_2027_TITLE.slice(0, 180),
+    updatedAt: "2026-11-29T00:00:00.000Z",
+    imageUrl: ABS_CBN_2027_PHOTO,
+    displayDate: "28 Nov 2026"
+  };
+}
+
+/** Stored rows, corrected, then archive items and the preview story that are not already there. */
 export function assemblePublishedArticles(stored: Article[]): Article[] {
   const fixed = applyMediaFixes(stored);
-  return [...fixed, ...extraMediaArticles(fixed)];
+  const extras = extraMediaArticles(fixed);
+  const listed = [...fixed, ...extras];
+  const story = absCbn2027Story();
+  const title = normalizeStoryTitle(story.title);
+  const url = normalizeStoryUrl(story.externalUrl);
+  const already = listed.some(
+    (item) => normalizeStoryTitle(item.title) === title || (item.externalUrl && normalizeStoryUrl(item.externalUrl) === url)
+  );
+  return already ? listed : [...listed, story];
 }
 
 function isFacebookProfile(article: Article) {

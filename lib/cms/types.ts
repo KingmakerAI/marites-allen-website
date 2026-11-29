@@ -65,6 +65,10 @@ export type Article = {
   seoTitle: string;
   seoDescription: string;
   updatedAt: string;
+  /** In-memory listing only. Not required in the stored CMS file. */
+  imageUrl?: string;
+  /** Shown on the Media card when the filing year is not the publication year. */
+  displayDate?: string;
 };
 
 export type ArticleCategory = {

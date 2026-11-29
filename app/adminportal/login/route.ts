@@ -10,6 +10,7 @@ import {
 } from "@/lib/cms/auth";
 import { fingerprint } from "@/lib/cms/crypto";
 import { ensureSeeded } from "@/lib/cms/seed";
+import { isStorageFailure } from "@/lib/cms/store";
 import { safeAdminNext, SESSION_MAX_AGE, SessionSecretError } from "@/lib/cms/session-cookie";
 import { loginSchema } from "@/lib/cms/validation";
 
@@ -34,41 +35,46 @@ export async function POST(request: Request) {
   if (!parsed.success) return fail("invalid");
 
   // Apply owner password stamps / seed before checking credentials (needed on Vercel).
-  await ensureSeeded();
-
-  const hdrs = await headers();
-  const ip = hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() || hdrs.get("x-real-ip") || "local";
-  if (!(await rateLimitLogin(fingerprint(ip)))) return fail("rate");
-
-  const user = await authenticate(parsed.data.email, parsed.data.password);
-  if (!user) return fail("invalid");
-
-  let session: Awaited<ReturnType<typeof createSession>>;
   try {
-    session = await createSession(user.id, remember);
+    await ensureSeeded();
+
+    const hdrs = await headers();
+    const ip = hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() || hdrs.get("x-real-ip") || "local";
+    if (!(await rateLimitLogin(fingerprint(ip)))) return fail("rate");
+
+    const user = await authenticate(parsed.data.email, parsed.data.password);
+    if (!user) return fail("invalid");
+
+    let session: Awaited<ReturnType<typeof createSession>>;
+    try {
+      session = await createSession(user.id, remember);
+    } catch (err) {
+      if (err instanceof SessionSecretError) return fail("secret");
+      throw err;
+    }
+
+    const res = to(next);
+    res.cookies.set(SESSION_COOKIE, session.token, cookieOptions(remember));
+    if (remember) {
+      res.cookies.set(REMEMBER_EMAIL_COOKIE, user.email, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: SESSION_MAX_AGE
+      });
+    } else {
+      res.cookies.set(REMEMBER_EMAIL_COOKIE, "", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: 0
+      });
+    }
+    return res;
   } catch (err) {
-    if (err instanceof SessionSecretError) return fail("secret");
+    if (isStorageFailure(err)) return fail("storage");
     throw err;
   }
-
-  const res = to(next);
-  res.cookies.set(SESSION_COOKIE, session.token, cookieOptions(remember));
-  if (remember) {
-    res.cookies.set(REMEMBER_EMAIL_COOKIE, user.email, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: SESSION_MAX_AGE
-    });
-  } else {
-    res.cookies.set(REMEMBER_EMAIL_COOKIE, "", {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 0
-    });
-  }
-  return res;
 }
