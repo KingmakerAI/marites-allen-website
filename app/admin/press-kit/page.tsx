@@ -56,9 +56,10 @@ export default async function PressKitAdminPage({
       ) : null}
       {!file ? (
         <div className="flash error" role="alert">
-          No real press kit is public yet. People who register are thanked and told the media team will email the kit.
-          They do not get a download. Upload the PDF or zip here, or add <code>public/press-kit/press-kit.pdf</code> (or{" "}
-          <code>.zip</code>) and redeploy. The download button appears on its own once that file is in place.
+          No file is hosted on this site yet. People who register are still thanked, and the confirmation opens the 2027
+          press kit on Google Drive. Upload the PDF or zip here, or add <code>public/press-kit/press-kit.pdf</code> (or{" "}
+          <code>.zip</code>) and redeploy, if you also want an on-site download. That download appears on its own once the
+          file is in place.
         </div>
       ) : null}
       {stored?.placeholder && !file ? (

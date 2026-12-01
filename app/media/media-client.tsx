@@ -284,6 +284,64 @@ const FILTERS = [
   { slug: "video", name: "Video" }
 ];
 
+const PRESS_KIT_2027_URL = "https://drive.google.com/drive/folders/11zeiAKlLm-FfIWL7Fu9JAO_c6as5si57";
+
+type PressKitResult = {
+  emailed: boolean;
+  headline: string;
+  detail: string;
+  downloadPath: string | null;
+};
+
+function PressKitConfirmation({
+  result,
+  email,
+  tone
+}: {
+  result: PressKitResult;
+  email: string;
+  tone: "popup" | "banner";
+}) {
+  const popup = tone === "popup";
+  return (
+    <div role={popup ? "status" : undefined} style={{ display: "grid", gap: popup ? 12 : 8, width: "100%" }}>
+      <div
+        style={{
+          fontSize: popup ? 15 : 13,
+          fontWeight: 700,
+          color: popup ? "#143d31" : result.emailed ? "#e6c680" : "#fff",
+          lineHeight: 1.4
+        }}
+      >
+        {result.emailed ? "✓ " : ""}
+        {result.headline}
+      </div>
+      {result.detail ? (
+        <p style={{ fontSize: popup ? 13.5 : 12.5, lineHeight: 1.5, color: popup ? "#5f6b60" : "#d7e6df", margin: 0 }}>
+          {result.detail}
+        </p>
+      ) : null}
+      <a
+        className={popup ? "press-kit-open press-kit-open--block" : "press-kit-open"}
+        href={PRESS_KIT_2027_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open 2027 Press Kit
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      {result.downloadPath ? (
+        <a className={popup ? "press-kit-file" : "press-kit-file press-kit-file--banner"} href={result.downloadPath}>
+          Download the press kit
+        </a>
+      ) : null}
+      <p className={popup ? "press-kit-note" : "press-kit-note press-kit-note--banner"}>
+        Our media office is also available for interview or media requests at <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    </div>
+  );
+}
+
 const FALLBACK_VIDEOS: CopyVideo[] = [
   {
     source: "Boy Abunda · The Interviewer",
@@ -359,12 +417,7 @@ export default function MediaPage({
   const [pressName, setPressName] = useState("");
   const [pressOutlet, setPressOutlet] = useState("");
   const [pressEmail, setPressEmail] = useState("");
-  const [pressResult, setPressResult] = useState<{
-    emailed: boolean;
-    headline: string;
-    detail: string;
-    downloadPath: string | null;
-  } | null>(null);
+  const [pressResult, setPressResult] = useState<PressKitResult | null>(null);
   const [pressPending, setPressPending] = useState(false);
   const [pressError, setPressError] = useState("");
   const [pressModalOpen, setPressModalOpen] = useState(false);
@@ -519,6 +572,8 @@ export default function MediaPage({
               padding: "clamp(24px,4vw,34px)",
               maxWidth: 440,
               width: "100%",
+              maxHeight: "calc(100vh - 40px)",
+              overflow: "auto",
               boxShadow: "0 40px 90px -20px rgba(0,0,0,0.5)"
             }}
           >
@@ -600,32 +655,7 @@ export default function MediaPage({
             ) : null}
             {pressError && <div style={{ color: "#8b2e2e", fontSize: 13, marginBottom: 8 }}>{pressError}</div>}
             {pressResult ? (
-              <div role="status" style={{ display: "grid", gap: 12 }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "#143d31", lineHeight: 1.4 }}>
-                  {pressResult.emailed ? "✓ " : ""}
-                  {pressResult.headline}
-                </div>
-                {pressResult.detail ? (
-                  <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "#5f6b60", margin: 0 }}>{pressResult.detail}</p>
-                ) : null}
-                {pressResult.downloadPath ? (
-                  <a
-                    href={pressResult.downloadPath}
-                    style={{
-                      display: "block",
-                      textAlign: "center",
-                      background: "#e6c680",
-                      color: "#143d31",
-                      borderRadius: 11,
-                      padding: 13,
-                      fontSize: 15,
-                      fontWeight: 700
-                    }}
-                  >
-                    Download the press kit
-                  </a>
-                ) : null}
-              </div>
+              <PressKitConfirmation result={pressResult} email={email} tone="popup" />
             ) : (
             <button
               type="button"
@@ -728,30 +758,7 @@ export default function MediaPage({
             </button>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, flex: "1 1 260px", maxWidth: 460 }}>
-              <div role="status" style={{ fontSize: 13, fontWeight: 700, color: pressResult.emailed ? "#e6c680" : "#fff", lineHeight: 1.4 }}>
-                {pressResult.emailed ? "✓ " : ""}
-                {pressResult.headline}
-              </div>
-              {pressResult.detail ? (
-                <div style={{ fontSize: 12.5, color: "#d7e6df", lineHeight: 1.45 }}>{pressResult.detail}</div>
-              ) : null}
-              {pressResult.downloadPath ? (
-                <a
-                  href={pressResult.downloadPath}
-                  style={{
-                    background: "#e6c680",
-                    color: "#143d31",
-                    fontSize: 13.5,
-                    fontWeight: 700,
-                    padding: "10px 18px",
-                    borderRadius: 9,
-                    flexShrink: 0,
-                    whiteSpace: "nowrap"
-                  }}
-                >
-                  Download the press kit
-                </a>
-              ) : null}
+              <PressKitConfirmation result={pressResult} email={email} tone="banner" />
             </div>
           )}
         </div>

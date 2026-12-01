@@ -1,6 +1,6 @@
 # Press kit file
 
-Visitors download a kit from `/press-kit` only after a real file is in place. Until then, `/press-kit` sends them back to `/media`, the public page has no download button, and the registration says the media team will email the kit.
+Visitors download a kit from `/press-kit` only after a real file is in place. Until then, `/press-kit` sends them back to `/media`. After someone registers on `/media`, the confirmation opens the 2027 press kit on Google Drive and still says the media team will email the kit. The on-site download stays hidden until a real file is in place.
 
 The site serves a file in this order:
 
@@ -23,7 +23,7 @@ Do not put a stand-in file here for journalists to download. A file whose text s
 
 Zip files elsewhere in the repo are gitignored. `public/press-kit/*.zip` is allowed so the kit can be committed. A kit larger than about 4MB has to use this folder, because the host rejects bigger form uploads.
 
-As soon as one of those files is available, the download button shows up on the media page by itself.
+As soon as one of those files is available, an on-site download shows up on the media page as well. The 2027 Drive link stays in the confirmation either way.
 
 ## Email
 
