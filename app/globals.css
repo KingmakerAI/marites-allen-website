@@ -579,6 +579,336 @@ body.vip-popup-open {
   outline-offset: 2px;
 }
 
+.december-2026 {
+  margin: 4px 0 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(125, 92, 28, 0.28);
+  scroll-margin-top: 88px;
+}
+
+.december-2026__title {
+  color: #143d31;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.december-2026__intro {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+  max-width: 68ch;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #3d4a41;
+}
+
+.december-2026__intro p {
+  margin: 0;
+}
+
+.december-2026__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.december-2026__tab {
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid rgba(20, 61, 49, 0.16);
+  border-radius: 999px;
+  background: var(--cream-soft);
+  color: #143d31;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.december-2026__tab[aria-selected="true"] {
+  background: #143d31;
+  border-color: #143d31;
+  color: #f6f1e7;
+}
+
+.december-2026__tab:hover {
+  border-color: var(--gold);
+}
+
+.december-2026__tab[aria-selected="true"]:hover {
+  color: #f6f1e7;
+}
+
+.december-2026__tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.december-2026__panel.paper-card {
+  color: var(--ink);
+}
+
+.december-2026 .paper-card h3.december-2026__name {
+  margin: 0 0 10px;
+  color: #143d31;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.december-2026__layout {
+  display: grid;
+  gap: 18px;
+}
+
+.december-2026__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 92, 28, 0.38);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.35), rgba(239, 232, 216, 0.92)),
+    var(--cream-warm);
+  box-shadow:
+    inset 0 0 0 7px rgba(255, 253, 248, 0.72),
+    0 18px 40px -28px rgba(90, 60, 20, 0.55);
+}
+
+.december-2026__fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.december-2026__monogram {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(125, 92, 28, 0.45);
+  border-radius: 50%;
+  color: var(--gold-ink);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.december-2026__fallback strong {
+  color: #143d31;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.december-2026__slot {
+  color: var(--gold-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.december-2026__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.december-2026__years {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #5f6b60;
+}
+
+.december-2026__badge {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 7px 12px;
+  border: 1px solid rgba(125, 92, 28, 0.28);
+  border-radius: 12px;
+  background: rgba(198, 154, 62, 0.16);
+  color: var(--gold-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.december-2026__forecast {
+  display: grid;
+  gap: 14px;
+}
+
+.december-2026__forecast p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #3d4a41;
+}
+
+.december-2026__tip {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: var(--cream-warm);
+}
+
+.december-2026__tip p:last-child {
+  margin: 6px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3d4a41;
+}
+
+.december-2026__shop {
+  margin-top: 20px;
+}
+
+.december-2026__products {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.december-2026__products a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(20, 61, 49, 0.16);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #143d31;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.page-shell .december-2026__products a:hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+.december-2026__products a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.december-2026__products a span:last-child {
+  flex: 0 0 auto;
+  color: var(--gold-ink);
+}
+
+.december-2026__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.december-2026__closing {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 68ch;
+}
+
+.december-2026__closing p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #5f6b60;
+}
+
+.december-2026 a.december-2026__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #143d31;
+  color: #fffdf8;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-shell a.december-2026__cta:hover:not(.december-2026__cta--gold) {
+  background: #0f3126;
+  color: #fffdf8;
+}
+
+.december-2026 a.december-2026__cta--gold {
+  background: linear-gradient(160deg, #e6c680, #c69a3e);
+  color: #143d31;
+}
+
+.page-shell a.december-2026__cta.december-2026__cta--gold:hover {
+  background: linear-gradient(160deg, #f0d39a, #d4b15a);
+  color: #143d31;
+}
+
+.december-2026__cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 759px) {
+  .december-2026__panel.paper-card {
+    padding: 16px;
+  }
+
+  .december-2026__frame {
+    width: min(220px, 100%);
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 560px) {
+  .december-2026__tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 760px) {
+  .december-2026__tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .december-2026__layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+
+  .december-2026__frame {
+    position: sticky;
+    top: 96px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .omDrawer.open,

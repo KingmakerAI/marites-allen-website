@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { assignForecastYear, forecastYearFromDate, mediaPageVideos, videoCountsByYear, videosForYear, type MaVideo } from "./ma-videos";
+import {
+  assignForecastYear,
+  forecastYearFromDate,
+  formatVideoDate,
+  mediaPageVideos,
+  videoCountsByYear,
+  videosForYear,
+  type MaVideo
+} from "./ma-videos";
 
 function item(partial: Partial<MaVideo>): MaVideo {
   return {
@@ -80,6 +88,8 @@ describe("forecast year from a date", () => {
     });
     expect(videosForYear(2027).some((item) => item.youtubeId === "spX1nGgSqSg")).toBe(true);
     expect(videosForYear(2026).some((item) => item.youtubeId === "spX1nGgSqSg")).toBe(false);
+    const card = videosForYear(2027).find((item) => item.youtubeId === "spX1nGgSqSg");
+    expect(formatVideoDate(card?.date || "")).toBe("Dec 2026");
   });
 
   it("leaves undated items off the year pages", () => {
