@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assignForecastYear, forecastYearFromDate, mediaPageVideos, videoCountsByYear, type MaVideo } from "./ma-videos";
+import { assignForecastYear, forecastYearFromDate, mediaPageVideos, videoCountsByYear, videosForYear, type MaVideo } from "./ma-videos";
 
 function item(partial: Partial<MaVideo>): MaVideo {
   return {
@@ -66,6 +66,20 @@ describe("forecast year from a date", () => {
     expect(video?.year).toBe(2026);
     expect(video?.month).toBe(10);
     expect(mediaPageVideos().some((item) => item.year === 0)).toBe(false);
+  });
+
+  it("dates the December 2026 forecast to 1 December so the media chip reads Dec 2026 and the 2027 page includes it", () => {
+    const video = mediaPageVideos().find((item) => item.youtubeId === "spX1nGgSqSg");
+    expect(video).toMatchObject({
+      title: "December 2026 Feng Shui Forecast by Marites Allen",
+      outlet: "Marites Allen",
+      year: 2026,
+      month: 12,
+      day: 1,
+      url: "https://www.youtube.com/watch?v=spX1nGgSqSg"
+    });
+    expect(videosForYear(2027).some((item) => item.youtubeId === "spX1nGgSqSg")).toBe(true);
+    expect(videosForYear(2026).some((item) => item.youtubeId === "spX1nGgSqSg")).toBe(false);
   });
 
   it("leaves undated items off the year pages", () => {
