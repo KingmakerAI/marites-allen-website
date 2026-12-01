@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   ANIMAL_SIGNS,
   DESTARA_URL,
-  FRIGGA_URL,
   december2026Section,
   december2026Signs,
   parseDecember2026Signs
@@ -10,15 +9,43 @@ import {
 
 const ORDER = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Sheep", "Monkey", "Rooster", "Dog", "Boar"];
 
+const APPROVED_LINKS = [
+  { label: "Peace & Harmony Pendant", url: "https://frigga.com.ph/products/peace-harmony-pendant" },
+  { label: "RAT Horoscope Guide 2027", url: "https://frigga.com.ph/products/rat-horoscope-guide-2027" },
+  { label: "Victory & Success Pendant", url: "https://frigga.com.ph/products/victory-banner-pendant" },
+  { label: "OX Horoscope Guide 2027", url: "https://frigga.com.ph/products/ox-horoscope-guide-2027" },
+  { label: "Affirmation Shawl", url: "https://frigga.com.ph/products/affirmation-shawl-1" },
+  { label: "TIGER Horoscope Guide 2027", url: "https://frigga.com.ph/products/tiger-horoscope-guide-2027" },
+  { label: "Protection Ring", url: "https://frigga.com.ph/products/protection-ring" },
+  { label: "RABBIT Horoscope Guide 2027", url: "https://frigga.com.ph/products/rabbit-horoscope-guide-2027" },
+  { label: "Bangle 8 w/ Cut (v2) w/ Hum Ruyi Mantra", url: "https://frigga.com.ph/products/bangle-8-with-cut-r-gold" },
+  { label: "DRAGON Horoscope Guide 2027", url: "https://frigga.com.ph/products/dragon-horoscope-guide-2027" },
+  { label: "9 Mantra Shawl", url: "https://frigga.com.ph/products/9-mantra-shawl-1" },
+  { label: "SNAKE Horoscope Guide 2027", url: "https://frigga.com.ph/products/snake-horoscope-guide-2027" },
+  { label: "Medicine Buddha Medallion V2", url: "https://frigga.com.ph/products/medicine-buddha-medallion-v2" },
+  { label: "HORSE Horoscope Guide 2027", url: "https://frigga.com.ph/products/horse-horoscope-guide-2027" },
+  { label: "Infinity Ring Forever Love & Wealth - Gold", url: "https://frigga.com.ph/products/infinity-ring-forever-love-wealth-gold" },
+  { label: "SHEEP Horoscope Guide 2027", url: "https://frigga.com.ph/products/sheep-horoscope-guide-2027" },
+  { label: "Evil Eye Bangle with Ultimate Mantra Protection", url: "https://frigga.com.ph/products/evil-eye-bangle-with-ultimate-mantra-protection" },
+  { label: "MONKEY Horoscope Guide 2027", url: "https://frigga.com.ph/products/monkey-horoscope-guide-2027" },
+  { label: "Harmony Luxe Scarf", url: "https://frigga.com.ph/products/9-mantra-silk-scarf" },
+  { label: "ROOSTER Horoscope Guide 2027", url: "https://frigga.com.ph/products/rooster-horoscope-guide-2027" },
+  { label: "Prosperity Abacus Ring", url: "https://frigga.com.ph/products/abacus-ring-1" },
+  { label: "DOG Horoscope Guide 2027", url: "https://frigga.com.ph/products/dog-horoscope-guide-2027" },
+  { label: "Forever Wealth Bangle with 8 Mantras", url: "https://frigga.com.ph/products/forever-wealth-bangle-with-8-mantras" },
+  { label: "BOAR Horoscope Guide 2027", url: "https://frigga.com.ph/products/boar-horoscope-guide-2027" }
+];
+
 type EditableSection = {
   eyebrow: string;
   title: string;
-  intro: string;
+  intro: string[];
+  closing: string[];
   signs: Array<Record<string, unknown>>;
 };
 
 function editableSection(): EditableSection {
-  return structuredClone(december2026Section()) as EditableSection;
+  return structuredClone(december2026Section()) as unknown as EditableSection;
 }
 
 describe("December 2026 twelve animal signs", () => {
@@ -50,31 +77,48 @@ describe("December 2026 twelve animal signs", () => {
     ]);
   });
 
-  it("keeps a valid record shape with staging placeholders and the approved links", () => {
+  it("keeps the approved copy, star lines, and all 24 FRIGGA PH product links", () => {
     const section = december2026Section();
     expect(section.title).toBe("December 2026 Monthly Horoscope — 12 Animal Signs");
     expect(section.eyebrow).toBe("December 2026");
-    expect(section.intro.length).toBeGreaterThan(0);
+    expect(section.intro[0]).toContain("Dec 7, 2026 – Jan 5, 2027");
+    expect(section.intro[1]).toContain("Apple App Store coming soon");
+    expect(section.intro.join(" ")).not.toMatch(/app store is live/i);
+    expect(section.closing).toHaveLength(3);
 
-    for (const sign of section.signs) {
+    const links = APPROVED_LINKS;
+    expect(links).toHaveLength(24);
+    expect(new Set(links.map((link) => link.url)).size).toBe(24);
+
+    section.signs.forEach((sign, index) => {
+      const expected = links.slice(index * 2, index * 2 + 2);
       expect(sign.slug).toBe(sign.sign.toLowerCase());
+      expect(sign.birthYears).toMatch(/^\d{4}(?:, \d{4})+$/);
+      expect(sign.starCombo).toMatch(/\bStar\b/);
       expect(sign.forecast.length).toBeGreaterThan(0);
-      expect(sign.forecast.every((paragraph) => paragraph.trim().length > 0)).toBe(true);
-      expect(sign.forecast[0]).toBe(
-        `Awaiting Goddess-approved December 2026 website forecast copy for ${sign.sign}.`
-      );
-      expect(sign.forecast.join(" ")).not.toMatch(/\b(luck|lucky|auspicious|wealth star|star \d)\b/i);
-      expect(sign.tip).toBe("Awaiting approved tip.");
-      expect(sign.starCombo).toBe("Awaiting approved star combination.");
+      expect(sign.forecast.every((paragraph) => paragraph.trim().length > 0 && !paragraph.includes("]("))).toBe(true);
+      expect(sign.tip).toEqual(expect.any(String));
+      expect(sign.tip).not.toMatch(/\]\(https?:/);
       expect(sign.artwork).toBeNull();
-      expect(sign.friggaUrl).toBe(FRIGGA_URL);
-      expect(sign.friggaUrl).toBe("https://www.frigga.com.ph");
-      expect(sign.friggaLabel).toBe("Visit FRIGGA PH");
+      expect(sign.friggaLinks).toEqual(expected);
+      expect(sign.tip).toContain(expected[0]?.label);
+      expect(sign.tip).toContain(expected[1]?.label);
       expect(sign.destaraUrl).toBe(DESTARA_URL);
       expect(sign.destaraUrl).toBe("https://destara.app");
       expect(sign.destaraLabel).toBe("Open Destara");
-      expect(`${sign.friggaLabel} ${sign.destaraLabel}`).not.toMatch(/app\s*store/i);
-    }
+      expect(sign.destaraLabel).not.toMatch(/app\s*store/i);
+    });
+
+    const rat = section.signs[0];
+    expect(rat?.starCombo).toBe("North · Year Star 6 (Heaven Luck) & Month Star 3 (Quarrelsome Star)");
+    expect(rat?.forecast[0]).toMatch(/^Tensions may rise this month/);
+    const sheep = section.signs[7];
+    expect(sheep?.sign).toBe("Sheep");
+    expect(sheep?.friggaLinks[1]?.label).toBe("SHEEP Horoscope Guide 2027");
+    const boar = section.signs[11];
+    expect(boar?.sign).toBe("Boar");
+    expect(boar?.starCombo).toContain("Sum of 10");
+    expect(boar?.friggaLinks[0]?.url).toBe("https://frigga.com.ph/products/forever-wealth-bangle-with-8-mantras");
   });
 
   it("rejects Goat, a short list, and a broken forecast", () => {

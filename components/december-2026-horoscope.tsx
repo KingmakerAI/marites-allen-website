@@ -76,7 +76,11 @@ export function December2026Horoscope({ section }: { section: December2026Sectio
       <h2 id={titleId} className="font-display december-2026__title">
         {section.title}
       </h2>
-      <p className="december-2026__intro">{section.intro}</p>
+      <div className="december-2026__intro">
+        {section.intro.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
 
       <div className="december-2026__tabs" role="tablist" aria-label="Twelve animal signs">
         {section.signs.map((item, index) => {
@@ -110,6 +114,7 @@ export function December2026Horoscope({ section }: { section: December2026Sectio
           <SignArt sign={sign.sign} artwork={sign.artwork} />
           <div>
             <h3 className="font-display december-2026__name">{sign.sign}</h3>
+            {sign.birthYears ? <p className="december-2026__years">Birth years {sign.birthYears}</p> : null}
             {sign.starCombo ? <p className="december-2026__badge">{sign.starCombo}</p> : null}
             <div className="december-2026__forecast">
               {sign.forecast.map((paragraph, index) => (
@@ -124,22 +129,41 @@ export function December2026Horoscope({ section }: { section: December2026Sectio
                 <p>{sign.tip}</p>
               </aside>
             ) : null}
-            <div className="december-2026__actions">
-              <a className="december-2026__cta" href={sign.friggaUrl} target="_blank" rel="noopener noreferrer">
-                {sign.friggaLabel}
-              </a>
-              <a
-                className="december-2026__cta december-2026__cta--gold"
-                href={sign.destaraUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {sign.destaraLabel}
-              </a>
+            <div className="december-2026__shop">
+              <p className="eyebrow" style={{ fontSize: 11, margin: "0 0 8px" }}>
+                FRIGGA PH
+              </p>
+              <ul className="december-2026__products">
+                {sign.friggaLinks.map((link) => (
+                  <li key={link.url}>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                      <span>{link.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="december-2026__actions">
+                <a
+                  className="december-2026__cta december-2026__cta--gold"
+                  href={sign.destaraUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {sign.destaraLabel}
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </article>
+      {section.closing.length ? (
+        <div className="december-2026__closing">
+          {section.closing.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

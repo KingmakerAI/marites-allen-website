@@ -43,6 +43,17 @@ function normUrl(value: string) {
     .toLowerCase();
 }
 
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Same month label the Media page uses, so a year-page card reads "Dec 2026". */
+export function formatVideoDate(date: string) {
+  const [year, month] = date.split("-");
+  const monthName = SHORT_MONTHS[Number(month) - 1];
+  if (year && monthName) return `${monthName} ${year}`;
+  if (year && /^\d{4}$/.test(year)) return year;
+  return "";
+}
+
 export function youtubeId(url: string) {
   try {
     const parsed = new URL(url);

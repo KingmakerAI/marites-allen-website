@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { YearVideo } from "@/lib/ma-videos";
+import { formatVideoDate, type YearVideo } from "@/lib/ma-videos";
+
+function videoWhen(date: string) {
+  const label = formatVideoDate(date);
+  return label ? ` · ${label}` : "";
+}
 
 const FIRST = 12;
 
@@ -22,7 +27,10 @@ function YoutubeThumb({ item }: { item: YearVideo }) {
         />
         <p style={{ margin: 0, padding: "12px 16px", fontSize: 14, color: "#3d4a41" }}>
           <strong style={{ display: "block", color: "#143d31" }}>{item.title}</strong>
-          <span style={{ color: "#5f6b60" }}>{item.outlet}</span>
+          <span style={{ color: "#5f6b60" }}>
+            {item.outlet}
+            {videoWhen(item.date)}
+          </span>
         </p>
       </div>
     );
@@ -78,7 +86,7 @@ function YoutubeThumb({ item }: { item: YearVideo }) {
         <strong style={{ display: "block", color: "#143d31", fontSize: 15, lineHeight: 1.35 }}>{item.title}</strong>
         <span style={{ display: "block", marginTop: 4, color: "#5f6b60", fontSize: 13 }}>
           {item.outlet}
-          {item.date ? ` · ${item.date}` : ""}
+          {videoWhen(item.date)}
         </span>
       </span>
     </button>
@@ -94,7 +102,7 @@ function LinkCard({ item }: { item: YearVideo }) {
       <p style={{ margin: "6px 0 0", fontSize: 13, color: "#5f6b60" }}>
         {item.outlet}
         {item.platform ? ` · ${item.platform}` : ""}
-        {item.date ? ` · ${item.date}` : ""}
+        {videoWhen(item.date)}
       </p>
     </article>
   );

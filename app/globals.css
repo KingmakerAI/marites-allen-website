@@ -595,11 +595,17 @@ body.vip-popup-open {
 }
 
 .december-2026__intro {
+  display: grid;
+  gap: 12px;
   margin: 0 0 18px;
-  max-width: 66ch;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #5f6b60;
+  max-width: 68ch;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #3d4a41;
+}
+
+.december-2026__intro p {
+  margin: 0;
 }
 
 .december-2026__tabs {
@@ -721,6 +727,13 @@ body.vip-popup-open {
   object-fit: cover;
 }
 
+.december-2026__years {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #5f6b60;
+}
+
 .december-2026__badge {
   display: inline-block;
   max-width: 100%;
@@ -763,11 +776,69 @@ body.vip-popup-open {
   color: #3d4a41;
 }
 
+.december-2026__shop {
+  margin-top: 20px;
+}
+
+.december-2026__products {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.december-2026__products a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(20, 61, 49, 0.16);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #143d31;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.page-shell .december-2026__products a:hover {
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+.december-2026__products a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.december-2026__products a span:last-child {
+  flex: 0 0 auto;
+  color: var(--gold-ink);
+}
+
 .december-2026__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 12px;
+}
+
+.december-2026__closing {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 68ch;
+}
+
+.december-2026__closing p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #5f6b60;
 }
 
 .december-2026 a.december-2026__cta {
