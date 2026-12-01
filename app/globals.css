@@ -579,6 +579,98 @@ body.vip-popup-open {
   outline-offset: 2px;
 }
 
+/* Press-kit confirmation. The popup is portaled outside .page-shell, so hover colour is locked here. */
+a.press-kit-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #e6c680;
+  color: #143d31;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  border-radius: 11px;
+  padding: 13px 18px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+a.press-kit-open--block {
+  display: flex;
+  width: 100%;
+}
+
+a.press-kit-open:hover,
+a.press-kit-open:focus-visible {
+  background: #f0d59a;
+  color: #143d31;
+}
+
+a.press-kit-open:focus-visible {
+  outline: 3px solid #143d31;
+  outline-offset: 3px;
+}
+
+a.press-kit-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: #143d31;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.press-kit-file:hover,
+a.press-kit-file:focus-visible {
+  color: #7d5c1c;
+}
+
+a.press-kit-file--banner,
+a.press-kit-file--banner:hover,
+a.press-kit-file--banner:focus-visible {
+  color: #e6c680;
+}
+
+a.press-kit-file:focus-visible,
+.press-kit-note a:focus-visible {
+  outline: 3px solid #143d31;
+  outline-offset: 3px;
+}
+
+.press-kit-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5f6b60;
+}
+
+.press-kit-note a {
+  color: #143d31;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.press-kit-note a:hover {
+  color: #7d5c1c;
+}
+
+.press-kit-note--banner {
+  font-size: 12.5px;
+  color: #d7e6df;
+}
+
+.press-kit-note--banner a,
+.press-kit-note--banner a:hover,
+.press-kit-note--banner a:focus-visible {
+  color: #e6c680;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .omDrawer.open,
