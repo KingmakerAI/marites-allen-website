@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveFeatureList } from "@/components/archive-feature-list";
+import { December2026Horoscope } from "@/components/december-2026-horoscope";
 import { YearVideos } from "@/components/year-videos";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { december2026Section } from "@/lib/december-2026-signs";
 import { videosForYear } from "@/lib/ma-videos";
 import {
   forecastYear,
@@ -62,6 +64,8 @@ export default async function AnnualForecastYearPage({
           {row.title}
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.7, color: "#3d4a41", margin: "0 0 32px" }}>{row.summary}</p>
+
+        {row.year === 2027 ? <December2026Horoscope section={december2026Section()} /> : null}
 
         {row.events.length ? (
           <section style={{ marginBottom: 36 }}>
