@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { getCachedEvents, getCachedPageCopy } from "@/lib/cms/content";
 import { parseTalkLines, parseVideoLines } from "@/lib/cms/copy-lines";
+import { CODE_EVENT_PRESENTATION } from "@/lib/events/cebu-nustar-2026";
 import { FIRE_SHEEP_VIP_EVENT, FIRE_SHEEP_VIP_MEDIA } from "@/lib/events/fire-sheep-vip";
 import { eventsIntro, forecastYear, formatArchiveDate, pressConferences } from "@/lib/forecast-archive";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
@@ -30,6 +31,7 @@ export default async function EventsPage() {
   // Past events stay in the CMS but are not listed on the public page.
   const featuredEvents = upcoming.map((event) => {
     const portrait = event.id === FIRE_SHEEP_VIP_EVENT.id;
+    const codeEvent = CODE_EVENT_PRESENTATION[event.id];
     return {
       id: event.id,
       slug: event.slug,
@@ -41,10 +43,11 @@ export default async function EventsPage() {
       startsAt: event.startsAt,
       endsAt: event.endsAt,
       image: event.imageUrl,
-      imageWidth: portrait ? FIRE_SHEEP_VIP_MEDIA.width : 1600,
-      imageHeight: portrait ? FIRE_SHEEP_VIP_MEDIA.height : 900,
-      imageAlt: portrait ? FIRE_SHEEP_VIP_MEDIA.alt : event.title,
-      imageFit: portrait ? ("contain" as const) : ("cover" as const),
+      imageWidth: codeEvent ? codeEvent.imageWidth : portrait ? FIRE_SHEEP_VIP_MEDIA.width : 1600,
+      imageHeight: codeEvent ? codeEvent.imageHeight : portrait ? FIRE_SHEEP_VIP_MEDIA.height : 900,
+      imageAlt: codeEvent ? codeEvent.imageAlt : portrait ? FIRE_SHEEP_VIP_MEDIA.alt : event.title,
+      imageFit: codeEvent || portrait ? ("contain" as const) : ("cover" as const),
+      body: codeEvent?.body,
       ctaHref: event.ctaHref,
       ctaLabel: event.ctaLabel,
       liveHref: event.liveUrl || undefined,
