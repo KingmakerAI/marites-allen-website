@@ -116,10 +116,20 @@ export const CODE_EVENT_PRESENTATION: Record<string, CodeEventPresentation> = {
   }
 };
 
-/** Read-time only. A stored row with the same id or slug is left untouched. */
+/**
+ * Read-time only. A stored row with the same id or slug is left untouched.
+ * Missing rows are placed after the highest existing sortOrder, client meet-up
+ * then media gathering, so the pair stays together and other events keep their order.
+ */
 export function mergeCebuEvents(events: CmsEvent[]) {
   const extra = CEBU_EVENTS.filter(
     (code) => !events.some((event) => event.id === code.id || event.slug === code.slug)
   );
-  return extra.length ? [...events, ...extra] : events;
+  if (!extra.length) return events;
+  const maxSort = events.reduce((max, event) => {
+    const sort = Number.isFinite(event.sortOrder) ? event.sortOrder : 0;
+    return Math.max(max, sort);
+  }, -1);
+  let next = maxSort + 1;
+  return [...events, ...extra.map((event) => ({ ...event, sortOrder: next++ }))];
 }
