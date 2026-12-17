@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { EventBodyBlock } from "@/lib/events/cebu-nustar-2026";
 import Link from "next/link";
 import { useState } from "react";
 import { submitSignupAction } from "@/app/signup/actions";
@@ -40,8 +41,47 @@ export type FeaturedEvent = {
   liveHref?: string;
   liveLabel?: string;
   tagline: string;
+  body?: EventBodyBlock[];
   ended?: boolean;
 };
+
+function EventBody({ blocks }: { blocks: EventBodyBlock[] }) {
+  const text = { fontSize: 14.5, lineHeight: 1.65, color: "#c7ddd2", margin: "0 0 12px" } as const;
+  return (
+    <div>
+      {blocks.map((block, index) => {
+        if (block.type === "p") {
+          return (
+            <p key={index} style={text}>
+              {block.text}
+            </p>
+          );
+        }
+        if (block.type === "list") {
+          return (
+            <div key={index} style={{ margin: "0 0 12px" }}>
+              {block.heading ? (
+                <p style={{ ...text, margin: "0 0 4px", color: "#e6c680", fontWeight: 700 }}>{block.heading}</p>
+              ) : null}
+              <ul style={{ margin: 0, paddingLeft: 20, color: "#c7ddd2", fontSize: 14.5, lineHeight: 1.65 }}>
+                {block.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+        return (
+          <p key={index} style={{ ...text, margin: 0 }}>
+            <a href={block.href} target="_blank" rel="noopener noreferrer" style={{ color: "#e6c680", fontWeight: 700 }}>
+              {block.text}
+            </a>
+          </p>
+        );
+      })}
+    </div>
+  );
+}
 
 const FALLBACK_TALKS: CopyTalk[] = [
   { org: "Manila House Private Club", topic: "Annual CNY Countdown & Welcoming Ritual" },
@@ -319,21 +359,34 @@ export default function EventsPage({
                       >
                         {event.title}
                       </h2>
-                      <p style={{ fontSize: 14.5, lineHeight: 1.65, color: "#c7ddd2", margin: 0 }}>
-                        {event.summary}
-                      </p>
+                      {event.body && event.tagline ? (
+                        <p className="font-display" style={{ fontSize: 17, lineHeight: 1.4, color: "#e6c680", margin: "0 0 12px" }}>
+                          {event.tagline}
+                        </p>
+                      ) : null}
+                      {event.body ? (
+                        <EventBody blocks={event.body} />
+                      ) : (
+                        <p style={{ fontSize: 14.5, lineHeight: 1.65, color: "#c7ddd2", margin: 0 }}>
+                          {event.summary}
+                        </p>
+                      )}
                     </div>
 
-                    <div style={{ display: "grid", gap: 6, fontSize: 13.5, color: "#e7efe9" }}>
-                      <div>
-                        <strong style={{ color: "#e6c680" }}>When:</strong> {event.whenLabel}
+                    {event.body ? null : (
+                      <div style={{ display: "grid", gap: 6, fontSize: 13.5, color: "#e7efe9" }}>
+                        <div>
+                          <strong style={{ color: "#e6c680" }}>When:</strong> {event.whenLabel}
+                        </div>
+                        <div>
+                          <strong style={{ color: "#e6c680" }}>Where:</strong> {event.whereLabel}
+                        </div>
                       </div>
-                      <div>
-                        <strong style={{ color: "#e6c680" }}>Where:</strong> {event.whereLabel}
-                      </div>
-                    </div>
+                    )}
 
-                    <div style={{ fontSize: 12.5, color: "#9fbcb0", lineHeight: 1.5 }}>{event.tagline}</div>
+                    {event.tagline && !event.body ? (
+                      <div style={{ fontSize: 12.5, color: "#9fbcb0", lineHeight: 1.5 }}>{event.tagline}</div>
+                    ) : null}
 
                     <EventCountdown
                       startsAt={event.startsAt}
@@ -342,7 +395,7 @@ export default function EventsPage({
                       liveLabel={event.liveLabel}
                     />
 
-                    {!event.ended ? (
+                    {!event.ended && event.ctaHref ? (
                       <div style={{ marginTop: "auto", paddingTop: 4 }}>
                         {isExternal ? (
                           <a

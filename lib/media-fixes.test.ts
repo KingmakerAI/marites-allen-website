@@ -79,8 +79,30 @@ describe("media listings read from stored rows", () => {
 
     const tribune = listed.find((item) => item.id === "blob-2026");
     expect(tribune?.title).toBe("Fire Sheep year favors steady growth, says Marites Allen");
-    expect(tribune?.year).toBe(2026);
+    expect(tribune?.excerpt).toBe(tribune?.title);
+    expect(tribune?.year).toBe(2027);
     expect(tribune?.month).toBe(11);
+    expect(tribune?.displayDate).toBe("6 Nov 2026");
+
+    const radar = listed.find((item) => item.id === "coverage-radar-2027");
+    expect(radar?.year).toBe(2027);
+    expect(radar?.displayDate).toBe("13 Nov 2026");
+    expect(radar?.excerpt).toBe("Kris Aquino's luck finally turning in 2027, says feng shui expert");
+    expect(listed.filter((item) => item.externalUrl.includes("radar.ph"))).toHaveLength(1);
+
+    const slowing = listed.find((item) => item.externalUrl.includes("slowing-down-in-2027"));
+    expect(slowing?.year).toBe(2027);
+    expect(slowing?.displayDate).toBe("12 Dec 2026");
+    expect(slowing?.title).toBe("Slowing down in 2027");
+    expect(slowing?.excerpt).toBe(slowing?.title);
+
+    const earthVideo = listed.find((item) => item.externalUrl === "https://www.youtube.com/watch?v=jR7bMvPyq6g");
+    expect(earthVideo?.year).toBe(2027);
+    expect(earthVideo?.displayDate).toBe("17 Oct 2026");
+    expect(earthVideo?.excerpt).toBe(earthVideo?.title);
+    const kumagcowVideo = listed.find((item) => item.externalUrl === "https://www.youtube.com/watch?v=v_wBzPtDp_o");
+    expect(kumagcowVideo?.year).toBe(2027);
+    expect(kumagcowVideo?.displayDate).toBe("12 Oct 2026");
 
     const ntuc = listed.find((item) => item.id === "blob-ntuc-2009");
     expect(ntuc?.outlet).toBe("The Manila Times");
@@ -110,6 +132,49 @@ describe("media listings read from stored rows", () => {
     ]).find((item) => item.id === "blob-doc-216");
     expect(extravaganza?.year).toBe(2006);
     expect(extravaganza?.month).toBe(1);
+
+    const destara = assemblePublishedArticles([
+      row({
+        id: "blob-destara",
+        slug: "manila-times-2026-2",
+        title: "Destara AI: a long-planned Destiny App bridging ancient wisdom and modern technology.",
+        outlet: "Manila Times",
+        externalUrl: "https://www.manilatimes.net",
+        year: 2026,
+        month: 2,
+        tags: []
+      })
+    ]).find((item) => item.id === "blob-destara");
+    expect(destara?.year).toBe(2026);
+    expect(destara?.month).toBe(2);
+    expect(destara?.displayDate).toBe("17 Feb 2026");
+    expect(destara?.excerpt).toBe("Destara AI: A long-planned Destiny App, bridging ancient wisdom and modern technology");
+    expect(destara?.externalUrl).toContain("/2026/02/17/supplements/destara-ai-");
+    const destaraCards = assemblePublishedArticles([
+      row({
+        id: "blob-destara",
+        slug: "manila-times-2026-2",
+        title: "Destara AI: a long-planned Destiny App bridging ancient wisdom and modern technology.",
+        outlet: "Manila Times",
+        externalUrl: "https://www.manilatimes.net",
+        year: 2026,
+        month: 2,
+        tags: []
+      }),
+      row({
+        id: "blob-destara-amp",
+        slug: "manila-times-2026-2-amp",
+        title: "Destara AI: a long-planned Destiny App bridging ancient wisdom and modern technology.",
+        outlet: "Manila Times",
+        externalUrl: "https://www.manilatimes.net/2026/02/17/supplements/destara-ai-a-long-planned-destiny-app-bridging-ancient-wisdom-and-modern-technology/2278757/amp",
+        year: 2026,
+        month: 2,
+        tags: []
+      })
+    ]).filter((item) => (item.externalUrl || "").includes("destara-ai-"));
+    expect(destaraCards).toHaveLength(1);
+    expect(destaraCards[0]?.year).toBe(2026);
+    expect(destaraCards[0]?.excerpt).toBe("Destara AI: A long-planned Destiny App, bridging ancient wisdom and modern technology");
   });
 });
 
