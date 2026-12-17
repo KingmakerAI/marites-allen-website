@@ -10,6 +10,20 @@ import { pickLatestStory } from "@/lib/media-latest";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import MediaClient, { type PressItem } from "./media-client";
 
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function publicationLabel(year: number, month: number, day: number) {
+  const name = SHORT_MONTHS[month - 1] || "";
+  if (!month) return String(year);
+  if (!day) return `${name} ${year}`;
+  return `${day} ${name} ${year}`;
+}
+
+function storyDay(displayDate?: string) {
+  const match = displayDate?.match(/^(\d{1,2})\b/);
+  return match ? Number(match[1]) : 0;
+}
+
 function mediaSeoDescription(outlets: string[], fallback: string) {
   const unique = [...new Set(outlets.map((o) => o.trim()).filter(Boolean))];
   if (!unique.length) return fallback;
@@ -68,7 +82,7 @@ export default async function MediaPage({
       categorySlug: folder?.slug || "",
       slug: a.slug,
       placeholder: a.tags.includes("placeholder"),
-      day: 0,
+      day: storyDay(a.displayDate),
       kind: "story" as const,
       imageUrl: a.imageUrl
     };
@@ -82,11 +96,16 @@ export default async function MediaPage({
     seenTitles.add(titleKey);
     if (urlKey) seenUrls.add(urlKey);
     const slug = video.youtubeId ? `video-${video.youtubeId}` : `video-${urlKey.replace(/[^a-z0-9]+/g, "-").slice(-70)}`;
+    const filedUnderForecastYear = video.year !== video.publishedYear;
     press.push({
       year: video.year,
       m: video.month,
       day: video.day,
-      month: video.month ? monthName(video.month) : String(video.year),
+      month: filedUnderForecastYear
+        ? publicationLabel(video.publishedYear, video.month, video.day)
+        : video.month
+          ? monthName(video.month)
+          : String(video.year),
       outlet: video.outlet,
       quote: video.title,
       cta: "Watch",

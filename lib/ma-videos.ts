@@ -177,29 +177,47 @@ export function undatedMedia() {
 export type MediaPageVideo = {
   title: string;
   outlet: string;
+  /** Year chip on /media. Fire Sheep press coverage files under 2027. */
   year: number;
+  /** Calendar year of the upload, used when the chip year is the forecast year. */
+  publishedYear: number;
   month: number;
   day: number;
   url: string;
   youtubeId: string | null;
 };
 
-/** Dated videos for the Media directory, grouped by calendar publication date. */
+/**
+ * Fire Sheep press videos published from 12 Oct 2026 file under 2027.
+ * Her own monthly forecast uploads stay on the calendar year.
+ */
+export function mediaFilingYear(date: string, title: string) {
+  const calendar = Number(date.slice(0, 4)) || 0;
+  const ownMonthly = /feng shui forecast by marites allen/i.test(title);
+  if (!ownMonthly && date >= "2026-10-12" && date < "2027-02-04") {
+    const text = title.toLowerCase();
+    if (text.includes("fire sheep") || text.includes("2027")) return 2027;
+  }
+  return calendar;
+}
+
+/** Dated videos for the Media directory. */
 export function mediaPageVideos(): MediaPageVideo[] {
   return fresh
     .filter((item) => item.media_kind === "video" && item.date)
     .map((item) => {
-      const [year, month, day] = item.date.split("-").map((part) => Number(part) || 0);
+      const [publishedYear, month, day] = item.date.split("-").map((part) => Number(part) || 0);
       return {
         title: item.title,
         outlet: item.channel_or_outlet,
-        year,
+        year: mediaFilingYear(item.date, item.title),
+        publishedYear,
         month,
         day,
         url: item.url,
         youtubeId: item.platform === "YouTube" ? youtubeId(item.url) : null
       };
     })
-    .filter((item) => item.year > 1900)
-    .sort((a, b) => b.year - a.year || b.month - a.month || b.day - a.day || a.title.localeCompare(b.title));
+    .filter((item) => item.publishedYear > 1900)
+    .sort((a, b) => b.publishedYear - a.publishedYear || b.month - a.month || b.day - a.day || a.title.localeCompare(b.title));
 }

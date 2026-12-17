@@ -1,4 +1,5 @@
 import type { Article } from "@/lib/cms/types";
+import { applyCoverageFiling, missingCoverageArticles } from "@/lib/fire-sheep-coverage";
 import { extraMediaArticles, normalizeStoryTitle, normalizeStoryUrl } from "@/lib/forecast-archive";
 
 const SALLAN_TITLE = "Marites Allen's World of Feng Shui";
@@ -25,7 +26,7 @@ export function applyMediaFixes(stored: Article[]): Article[] {
       fixed.push({ ...article, year: 2006, month: 1 });
       continue;
     }
-    fixed.push(article);
+    fixed.push(applyCoverageFiling(article));
   }
   return fixed;
 }
@@ -64,18 +65,35 @@ export function absCbn2027Story(): Article {
   };
 }
 
-/** Stored rows, corrected, then archive items and the preview story that are not already there. */
+function appendOnce(listed: Article[], story: Article) {
+  const title = normalizeStoryTitle(story.title);
+  const url = story.externalUrl ? normalizeStoryUrl(story.externalUrl) : "";
+  const already = listed.some(
+    (item) => normalizeStoryTitle(item.title) === title || (url && item.externalUrl && normalizeStoryUrl(item.externalUrl) === url)
+  );
+  return already ? listed : [...listed, story];
+}
+
+const DESTARA_PATH = "destara-ai-a-long-planned-destiny-app";
+
+/** The column was stored twice (homepage stub and an /amp copy). Keep one. */
+function oneDestaraColumn(items: Article[]) {
+  let seen = false;
+  return items.filter((item) => {
+    const url = normalizeStoryUrl(item.externalUrl || "").replace(/\/amp$/, "");
+    if (!url.includes(DESTARA_PATH)) return true;
+    if (seen) return false;
+    seen = true;
+    return true;
+  });
+}
+
+/** Stored rows, corrected, then archive items and Fire Sheep stories that are not already there. */
 export function assemblePublishedArticles(stored: Article[]): Article[] {
   const fixed = applyMediaFixes(stored);
   const extras = extraMediaArticles(fixed);
-  const listed = [...fixed, ...extras];
-  const story = absCbn2027Story();
-  const title = normalizeStoryTitle(story.title);
-  const url = normalizeStoryUrl(story.externalUrl);
-  const already = listed.some(
-    (item) => normalizeStoryTitle(item.title) === title || (item.externalUrl && normalizeStoryUrl(item.externalUrl) === url)
-  );
-  return already ? listed : [...listed, story];
+  const withAbs = appendOnce([...fixed, ...extras], absCbn2027Story());
+  return oneDestaraColumn(missingCoverageArticles(withAbs).reduce(appendOnce, withAbs));
 }
 
 function isFacebookProfile(article: Article) {

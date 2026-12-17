@@ -111,15 +111,9 @@ export default async function AnnualForecastYearPage({
             </section>
             <section style={{ marginBottom: 36 }}>
               <h2 className="font-display" style={{ color: "#143d31", fontSize: 28, margin: "0 0 14px" }}>
-                27 November 2026 Press conference
+                Press conference, 27 November 2026, Manila House, Bonifacio Global City
               </h2>
-              <article className="paper-card">
-                <p className="eyebrow" style={{ fontSize: 11, margin: 0 }}>
-                  {formatArchiveDate(november.date)}
-                </p>
-                <h3 className="font-display">{november.title}</h3>
-                <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>The information will be up soon.</p>
-              </article>
+              <ArchiveFeatureList features={november.coverage} />
             </section>
           </>
         ) : null}

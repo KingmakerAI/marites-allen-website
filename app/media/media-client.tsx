@@ -136,6 +136,11 @@ function PressCard({ item }: { item: PressItem }) {
   );
 }
 
+function videoWhen(item: PressItem) {
+  if (/\d{4}/.test(item.month)) return item.month;
+  return item.month ? `${item.month} ${item.year}` : "";
+}
+
 function VideoThumb({ item }: { item: PressItem }) {
   const [play, setPlay] = useState(false);
   if (!item.youtubeId) return <PressCard item={item} />;
@@ -154,7 +159,7 @@ function VideoThumb({ item }: { item: PressItem }) {
           <strong style={{ display: "block", color: "#143d31" }}>{item.quote}</strong>
           <span style={{ color: "#5f6b60" }}>
             {item.outlet}
-            {item.month ? ` · ${item.month} ${item.year}` : ""}
+            {videoWhen(item) ? ` · ${videoWhen(item)}` : ""}
           </span>
         </p>
       </div>
@@ -212,7 +217,7 @@ function VideoThumb({ item }: { item: PressItem }) {
         <strong style={{ display: "block", color: "#143d31", fontSize: 15, lineHeight: 1.35 }}>{item.quote}</strong>
         <span style={{ display: "block", marginTop: 4, color: "#5f6b60", fontSize: 13 }}>
           {item.outlet}
-          {item.month ? ` · ${item.month} ${item.year}` : ""}
+          {videoWhen(item) ? ` · ${videoWhen(item)}` : ""}
         </span>
       </span>
     </button>

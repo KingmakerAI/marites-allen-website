@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Article } from "./cms/types";
-import { extraMediaArticles, forecastYear, forecastYears } from "./forecast-archive";
+import { extraMediaArticles, forecastYear, forecastYears, pressConferences } from "./forecast-archive";
 import { pickLatestStory } from "./media-latest";
 
 describe("forecast years", () => {
@@ -58,6 +58,28 @@ describe("forecast years", () => {
     expect(story?.date).toBe("2009-01-26");
     expect(forecastYear(2009)?.summary).toContain("The Manila Times");
     expect(forecastYear(2009)?.summary).not.toMatch(/luck/i);
+  });
+
+  it("puts Fire Sheep coverage on 2027 with real links and no placeholder", () => {
+    const year = forecastYear(2027);
+    const features = year?.features || [];
+    expect(features.some((item) => item.url?.includes("radar.ph"))).toBe(true);
+    expect(features.some((item) => item.url?.includes("youscoop.tekhx.com"))).toBe(true);
+    expect(features.some((item) => item.url?.includes("inews.ph.official"))).toBe(true);
+    expect(features.some((item) => item.url?.includes("auswandernmitgoetz.de"))).toBe(true);
+    expect(features.some((item) => item.title === "Fire and accountability")).toBe(true);
+    expect(features.some((item) => item.url === "https://www.youtube.com/watch?v=jR7bMvPyq6g" && item.status === "live")).toBe(true);
+    expect(features.some((item) => item.url === "https://www.youtube.com/watch?v=v_wBzPtDp_o" && item.status === "live")).toBe(true);
+    expect(features.some((item) => item.status === "placeholder" || !item.url)).toBe(false);
+    expect(features.some((item) => item.url?.includes("destara-ai"))).toBe(false);
+    const event = year?.events.find((item) => item.date === "2026-11-27");
+    expect(event?.status).toBe("live");
+    expect(event?.venue).toContain("Manila House");
+    expect(event?.source).toContain("abs-cbn.com");
+    const november = pressConferences().find((item) => item.date === "2026-11-27");
+    expect(november?.coverage.some((item) => item.title === "Fire and accountability")).toBe(true);
+    expect(november?.coverage.some((item) => item.status === "placeholder" || !item.url)).toBe(false);
+    expect(features.filter((item) => item.url?.includes("radar.ph"))).toHaveLength(1);
   });
 
   it("appends researched items once and leaves partial copy as the published title", () => {
