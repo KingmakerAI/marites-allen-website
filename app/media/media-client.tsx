@@ -782,6 +782,21 @@ export default function MediaPage({
         >
           {intro || "Press coverage, interviews, and features with Marites Allen — newest first."}
         </p>
+        <p style={{ margin: "-6px 0 22px" }}>
+          <Link
+            href="/instagram#press"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: 44,
+              fontSize: 15,
+              fontWeight: 700,
+              color: "#143d31"
+            }}
+          >
+            Instagram press clips →
+          </Link>
+        </p>
         {latest && !selectedCategory && !selectedYear ? (
           <div style={{ marginBottom: 28 }}>
             <p

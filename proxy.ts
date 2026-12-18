@@ -13,6 +13,7 @@ const CASE_FOLD_ROOTS = new Set([
   "forecast",
   "frigga",
   "home",
+  "instagram",
   "media",
   "privacy",
   "projects",

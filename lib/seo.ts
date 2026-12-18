@@ -226,6 +226,7 @@ export const PUBLIC_ROUTES = [
   { path: "/events", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/forecast", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/frigga", changeFrequency: "weekly" as const, priority: 0.85 },
+  { path: "/instagram", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/media", changeFrequency: "weekly" as const, priority: 0.8 },
   { path: "/privacy", changeFrequency: "yearly" as const, priority: 0.3 },
   { path: "/projects", changeFrequency: "monthly" as const, priority: 0.7 },

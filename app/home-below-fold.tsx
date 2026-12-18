@@ -682,9 +682,46 @@ export default function HomeBelowFold({
               </div>
             ))}
           </div>
+          <p style={{ textAlign: "center", margin: "28px 0 0" }}>
+            <Link
+              href="/instagram#thank-yous"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: 44,
+                padding: "0 8px",
+                fontSize: 15,
+                fontWeight: 700,
+                color: "#143d31"
+              }}
+            >
+              Instagram thank-yous →
+            </Link>
+          </p>
         </div>
       </section>
-      ) : null}
+      ) : (
+      <section style={{ background: "#efe8d8" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "clamp(28px,4vw,40px) clamp(18px,4vw,40px)", textAlign: "center" }}>
+          <Link
+            href="/instagram#thank-yous"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: 44,
+              padding: "0 8px",
+              fontSize: 15,
+              fontWeight: 700,
+              color: "#143d31"
+            }}
+          >
+            Instagram thank-yous →
+          </Link>
+        </div>
+      </section>
+      )}
 
       <section id="faq" style={{ maxWidth: 820, margin: "0 auto", padding: "clamp(34px,4.5vw,56px) clamp(18px,4vw,40px)" }}>
         <div style={{ textAlign: "center", marginBottom: 40 }}>

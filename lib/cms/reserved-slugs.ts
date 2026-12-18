@@ -15,6 +15,7 @@ export const RESERVED_PAGE_SLUGS = new Set([
   "frigga",
   "home",
   "icon",
+  "instagram",
   "media",
   "opengraph-image",
   "press-kit",
