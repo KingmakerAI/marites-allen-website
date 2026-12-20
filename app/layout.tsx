@@ -20,7 +20,7 @@ import {
 import "./globals.css";
 
 const playfair = Playfair_Display({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
@@ -28,7 +28,7 @@ const playfair = Playfair_Display({
 });
 
 const lato = Lato({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "700"],
   variable: "--font-lato",
   display: "swap"

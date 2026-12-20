@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getArticleBySlug, getMedia, listCategories, monthName } from "@/lib/cms/repo";
 import { ensureSeeded } from "@/lib/cms/seed";
-import { formatArticleBody } from "@/lib/cms/sanitize";
+import { formatArticleBody, isBilingualArticleBody } from "@/lib/cms/sanitize";
 import { breadcrumbJsonLd, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: article.seoDescription || article.excerpt,
     path: `/articles/${article.slug}`,
     type: "article",
-    image: image?.path
+    image: image?.path || article.imageUrl
   });
 }
 
@@ -39,9 +39,12 @@ export default async function ArticlePage({ params }: Props) {
 
   const category = article.categoryId ? (await listCategories()).find((item) => item.id === article.categoryId) || null : null;
   const image = article.featuredImageId ? await getMedia(article.featuredImageId) : null;
+  const featuredSrc = image?.path || article.imageUrl || "";
+  const featuredAlt = image?.altText || article.title;
+  const bilingual = isBilingualArticleBody(article.body);
   const when = `${monthName(article.month)} ${article.year}`;
   const path = `/articles/${article.slug}`;
-  const imageUrl = image ? absoluteUrl(image.path) : undefined;
+  const imageUrl = featuredSrc ? absoluteUrl(featuredSrc) : undefined;
 
   return (
     <div className="page-shell">
@@ -68,7 +71,10 @@ export default async function ArticlePage({ params }: Props) {
         ]}
       />
       <SiteHeader />
-      <article style={{ maxWidth: 760, margin: "0 auto", padding: "48px 20px 80px" }}>
+      <article
+        className={bilingual ? "article-page article-page-bilingual" : "article-page"}
+        style={{ maxWidth: bilingual ? 1100 : 760, margin: "0 auto", padding: "48px 20px 80px" }}
+      >
         <p style={{ margin: "0 0 18px" }}>
           <Link href="/media" style={{ color: "#1a4d3e", fontWeight: 700, fontSize: 14 }}>
             ← Media
@@ -87,11 +93,13 @@ export default async function ArticlePage({ params }: Props) {
         <h1 className="font-display" style={{ color: "#143d31", fontSize: "clamp(28px,4vw,42px)", lineHeight: 1.2, margin: "0 0 16px" }}>
           {article.title}
         </h1>
-        {image ? (
+        {featuredSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={image.path}
-            alt={image.altText || article.title}
+            src={featuredSrc}
+            alt={featuredAlt}
+            width={bilingual ? 1200 : undefined}
+            height={bilingual ? 630 : undefined}
             style={{ width: "100%", maxHeight: 460, objectFit: "cover", borderRadius: 16, margin: "0 0 20px" }}
           />
         ) : null}

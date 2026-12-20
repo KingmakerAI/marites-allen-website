@@ -5,6 +5,7 @@ import { getCachedArticles, getCachedPageCopy, getCachedSettings } from "@/lib/c
 import { parseVideoLines } from "@/lib/cms/copy-lines";
 import { listCategories, monthName } from "@/lib/cms/repo";
 import { normalizeStoryTitle, normalizeStoryUrl } from "@/lib/forecast-archive";
+import { isZnewsBilingualArticle } from "@/lib/cms/znews-2027";
 import { mediaPageVideos, undatedMedia } from "@/lib/ma-videos";
 import { pickLatestStory } from "@/lib/media-latest";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -76,8 +77,8 @@ export default async function MediaPage({
       month: a.displayDate || (a.month ? monthName(a.month) : String(a.year)),
       outlet: a.author && a.author !== "Marites Allen" ? `${a.outlet} · ${a.author}` : a.outlet,
       quote: a.title || a.excerpt,
-      cta: a.ctaLabel,
-      url: a.externalUrl || `/articles/${a.slug}`,
+      cta: isZnewsBilingualArticle(a) ? "Read the story" : a.ctaLabel,
+      url: isZnewsBilingualArticle(a) ? `/articles/${a.slug}` : a.externalUrl || `/articles/${a.slug}`,
       category: folder?.name || "",
       categorySlug: folder?.slug || "",
       slug: a.slug,

@@ -17,6 +17,7 @@ import { repairDeep } from "./repair-text";
 import { allowEphemeralWrites, endEphemeralWrites, mutateStore, mutateStoreIfChanged, readStore } from "./store";
 import { ensureOwnerAccounts } from "./auth";
 import type { Article, CmsEvent, CmsPage, SiteSettings } from "./types";
+import { znews2027Articles, znewsSheepImage } from "./znews-2027";
 
 const PRESS: Array<Pick<Article, "outlet" | "excerpt" | "ctaLabel" | "externalUrl" | "year" | "month">> = [
   { year: 2026, month: 2, outlet: "Manila Times", excerpt: "Destara AI: a long-planned Destiny App bridging ancient wisdom and modern technology.", ctaLabel: "Read article", externalUrl: "https://www.manilatimes.net" },
@@ -552,6 +553,20 @@ async function ensureLiveDefaults() {
         altText: cover.altText,
         createdAt: nowIso()
       });
+      changed = true;
+    }
+
+    // December 2026 ZNews bilingual features. Insert once; later admin edits stay.
+    if (!store.media) store.media = [];
+    const sheepImage = znewsSheepImage();
+    if (!store.media.some((item) => item.id === sheepImage.id || item.path === sheepImage.path)) {
+      store.media.push(sheepImage);
+      changed = true;
+    }
+    if (!store.articles) store.articles = [];
+    for (const article of znews2027Articles()) {
+      if (store.articles.some((row) => row.id === article.id || row.slug === article.slug)) continue;
+      store.articles.unshift(article);
       changed = true;
     }
 

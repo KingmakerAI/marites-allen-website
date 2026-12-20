@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { hashPassword, slugify, verifyPassword } from "./crypto";
 import { readSessionCookie, safeAdminNext, signSessionCookie } from "./session-cookie";
 import { formatArticleBody, sanitizeHtml } from "./sanitize";
+import { ZNEWS_BOAR_BODY, ZNEWS_SHEEP_BODY } from "./znews-2027";
 import { repairMojibake } from "./repair-text";
 import type { StoreData } from "./store";
 
@@ -83,6 +84,41 @@ describe("sanitize", () => {
     const html = formatArticleBody("First paragraph.\n\nSecond line\nstays with it.");
     expect(html).toBe("<p>First paragraph.</p><p>Second line<br />stays with it.</p>");
     expect(formatArticleBody("<p>Already HTML</p>")).toBe("<p>Already HTML</p>");
+  });
+
+  it("keeps bilingual layout markup and drops style, script, and event handlers", () => {
+    const html = sanitizeHtml(`
+      <section class="zn-bilingual" aria-label="Sheep" onclick="alert(1)">
+        <style>.zn-row{display:grid}</style>
+        <div class="zn-row"><div lang="vi"><p>Xin chào</p></div><div lang="en"><p>Hello</p></div></div>
+        <script>alert(1)</script>
+        <a href="javascript:alert(1)" class="zn-btn">bad</a>
+        <a href="https://znews.vn/story" target="_blank">original</a>
+      </section>
+    `);
+    expect(html).toContain('class="zn-bilingual"');
+    expect(html).toContain('class="zn-row"');
+    expect(html).toContain('lang="vi"');
+    expect(html).toContain('lang="en"');
+    expect(html).toContain('aria-label="Sheep"');
+    expect(html).toContain('href="https://znews.vn/story"');
+    expect(html).toContain('target="_blank"');
+    expect(html).not.toContain("style");
+    expect(html).not.toContain("script");
+    expect(html).not.toContain("onclick");
+    expect(html).not.toContain("javascript:");
+    expect(html).not.toContain("display:grid");
+  });
+
+  it("keeps the ZNews side-by-side rows after sanitizing", () => {
+    const sheep = formatArticleBody(ZNEWS_SHEEP_BODY);
+    const boar = formatArticleBody(ZNEWS_BOAR_BODY);
+    expect(sheep).toContain('class="zn-bilingual"');
+    expect(boar).toContain('class="zn-bilingual"');
+    expect(sheep.match(/class="zn-row/g)?.length).toBe(17);
+    expect(boar.match(/class="zn-row/g)?.length).toBe(19);
+    expect(sheep).toContain('lang="vi"');
+    expect(sheep).toContain('lang="en"');
   });
 });
 
