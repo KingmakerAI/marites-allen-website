@@ -8,6 +8,7 @@ import { mergeCebuEvents } from "@/lib/events/cebu-nustar-2026";
 import { mergeCodeEvents } from "@/lib/events/fire-sheep-vip";
 import { assemblePublishedArticles } from "@/lib/media-fixes";
 import { mutateStore, readStore } from "./store";
+import { missingZnews2027Articles, znews2027Articles } from "./znews-2027";
 import type {
   Article,
   ArticleCategory,
@@ -143,12 +144,16 @@ export async function getArticle(id: string) {
 }
 
 export async function getArticleBySlug(slug: string) {
-  return (await readStore()).articles.find((a) => a.slug === slug && a.status === "published") || null;
+  const store = await readStore();
+  const stored = store.articles.find((a) => a.slug === slug) || null;
+  if (stored) return stored.status === "published" ? stored : null;
+  return znews2027Articles().find((article) => article.slug === slug && article.status === "published") || null;
 }
 
 export async function publishedArticles() {
+  const store = await readStore();
   const published = await listArticles({ status: "published" });
-  return assemblePublishedArticles(published);
+  return assemblePublishedArticles([...published, ...missingZnews2027Articles(store.articles)]);
 }
 
 export async function saveArticle(input: Partial<Article> & { title: string; slug: string; year: number; month: number }) {
