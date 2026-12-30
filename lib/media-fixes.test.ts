@@ -150,6 +150,36 @@ describe("media listings read from stored rows", () => {
     expect(destara?.displayDate).toBe("17 Feb 2026");
     expect(destara?.excerpt).toBe("Destara AI: A long-planned Destiny App, bridging ancient wisdom and modern technology");
     expect(destara?.externalUrl).toContain("/2026/02/17/supplements/destara-ai-");
+    const lateDecember = assemblePublishedArticles([]);
+    const money = lateDecember.find((item) => item.externalUrl.includes("24hmoney.vn/news/bac-thay-phong-thuy-goi-ten-3-con-giap"));
+    expect(money?.year).toBe(2027);
+    expect(money?.displayDate).toBe("29 Dec 2026");
+    expect(money?.title).toBe("Feng Shui Expert Names 3 Zodiac Signs Whose Fortunes May Change in 2027");
+    expect(money?.outlet).toBe("24HMoney");
+    expect(money?.author).toBe("Lương Mỹ Ngân");
+    expect(money?.ctaLabel).toBe("Read");
+    expect(money?.categoryId).toBe("cat-press");
+
+    const cafefNew = lateDecember.filter((item) => item.externalUrl.includes("188261229173116225"));
+    const phunu = lateDecember.filter((item) => item.externalUrl.includes("phunumoi.net.vn/bac-thay-phong-thuy-du-bao-3-con-giap"));
+    expect(cafefNew).toHaveLength(1);
+    expect(phunu).toHaveLength(1);
+    expect(cafefNew[0]?.title).toBe("Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027");
+    expect(phunu[0]?.title).toBe("Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027");
+    expect(cafefNew[0]?.author).toBe("Thùy Linh");
+    expect(phunu[0]?.author).toBe("Thùy Linh");
+    expect(lateDecember.filter((item) => item.outlet === "CafeF" && item.year === 2027)).toHaveLength(3);
+
+    const fortune = lateDecember.find((item) => item.externalUrl.includes("fortuneidn.com/finance/shio-yang-akan-kaya-di-2027"));
+    expect(fortune?.displayDate).toBe("29 Dec 2026");
+    expect(fortune?.author).toBe("Khansa Medina");
+    expect(fortune?.title).toBe("6 Zodiac Signs Set to Become Wealthy in 2027, a Time to Enjoy Abundance");
+
+    const pontianak = lateDecember.find((item) => item.externalUrl.includes("pontianakpost.jawapos.com"));
+    expect(pontianak?.displayDate).toBe("28 Dec 2026");
+    expect(pontianak?.author).toBe("Khoiril Arif Ya'qob");
+    expect(pontianak?.title).toBe("Careers of 5 Zodiac Signs Predicted to Soar in 2027, With Chances of Promotion and New Jobs");
+
     const destaraCards = assemblePublishedArticles([
       row({
         id: "blob-destara",
