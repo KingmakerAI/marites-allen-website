@@ -394,6 +394,46 @@ export const FIRE_SHEEP_COVERAGE: CoverageRow[] = [
     iso: "2026-12-13"
   }),
   row({
+    id: "coverage-24hmoney-2027",
+    outlet: "24HMoney",
+    author: "Lương Mỹ Ngân",
+    title: "Feng Shui Expert Names 3 Zodiac Signs Whose Fortunes May Change in 2027",
+    url: "https://24hmoney.vn/news/bac-thay-phong-thuy-goi-ten-3-con-giap-de-doi-van-nam-2027-nguoi-thang-tien-nguoi-don-loc-lon-c32a2876133.html",
+    iso: "2026-12-29"
+  }),
+  row({
+    id: "coverage-cafef-2027-dec29",
+    outlet: "CafeF",
+    author: "Thùy Linh",
+    title: "Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027",
+    url: "https://cafef.vn/bac-thay-phong-thuy-du-bao-3-con-giap-may-man-nhat-nam-2027-duoc-than-tai-uu-ai-de-gap-quy-nhan-cuoc-doi-188261229173116225.chn",
+    iso: "2026-12-29"
+  }),
+  row({
+    id: "coverage-fortune-indonesia-2027",
+    outlet: "FORTUNE Indonesia",
+    author: "Khansa Medina",
+    title: "6 Zodiac Signs Set to Become Wealthy in 2027, a Time to Enjoy Abundance",
+    url: "https://www.fortuneidn.com/finance/shio-yang-akan-kaya-di-2027-d7w02-00-yyq45-74sl92",
+    iso: "2026-12-29"
+  }),
+  row({
+    id: "coverage-phunumoi-2027",
+    outlet: "Phụ Nữ Mới",
+    author: "Thùy Linh",
+    title: "Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027",
+    url: "https://phunumoi.net.vn/bac-thay-phong-thuy-du-bao-3-con-giap-may-man-nhat-nam-2027-duoc-than-tai-uu-ai-de-gap-quy-nhan-cuoc-doi-d392510.html",
+    iso: "2026-12-29"
+  }),
+  row({
+    id: "coverage-pontianak-post-2027",
+    outlet: "Pontianak Post",
+    author: "Khoiril Arif Ya'qob",
+    title: "Careers of 5 Zodiac Signs Predicted to Soar in 2027, With Chances of Promotion and New Jobs",
+    url: "https://pontianakpost.jawapos.com/zodiak/2612280025/karier-5-shio-ini-diramal-melesat-pada-2027-ada-peluang-promosi-dan-pekerjaan-baru",
+    iso: "2026-12-28"
+  }),
+  row({
     id: "coverage-destara-2026",
     outlet: "The Manila Times",
     author: "Marites Allen",
@@ -491,7 +531,8 @@ export function missingCoverageArticles(existing: Article[]): Article[] {
   return FIRE_SHEEP_COVERAGE.filter((item) => item.year === 2027).flatMap((item) => {
     const url = normalizeStoryUrl(item.url);
     const title = normalizeStoryTitle(item.title);
-    if (urls.has(url) || titles.has(title)) return [];
+    // Same headline on two outlets is still two stories when the links differ.
+    if (url ? urls.has(url) : titles.has(title)) return [];
     urls.add(url);
     titles.add(title);
     return [coverageArticle(item)];

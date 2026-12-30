@@ -68,9 +68,11 @@ export function absCbn2027Story(): Article {
 function appendOnce(listed: Article[], story: Article) {
   const title = normalizeStoryTitle(story.title);
   const url = story.externalUrl ? normalizeStoryUrl(story.externalUrl) : "";
-  const already = listed.some(
-    (item) => normalizeStoryTitle(item.title) === title || (url && item.externalUrl && normalizeStoryUrl(item.externalUrl) === url)
-  );
+  const already = listed.some((item) => {
+    const itemUrl = item.externalUrl ? normalizeStoryUrl(item.externalUrl) : "";
+    if (url && itemUrl) return url === itemUrl;
+    return normalizeStoryTitle(item.title) === title;
+  });
   return already ? listed : [...listed, story];
 }
 
