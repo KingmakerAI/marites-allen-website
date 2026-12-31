@@ -86,6 +86,7 @@ describe("forecast years", () => {
     expect(features.some((item) => item.url?.includes("fortuneidn.com/finance/shio-yang-akan-kaya-di-2027") && item.date === "2026-12-29")).toBe(true);
     expect(features.some((item) => item.url?.includes("phunumoi.net.vn/bac-thay-phong-thuy-du-bao-3-con-giap") && item.date === "2026-12-29")).toBe(true);
     expect(features.some((item) => item.url?.includes("pontianakpost.jawapos.com") && item.date === "2026-12-28")).toBe(true);
+    expect(features.some((item) => item.url?.includes("lifestyle.kompas.com/read/2026/12/19/163943420") && item.date === "2026-12-19")).toBe(true);
     expect(features.filter((item) => item.title === "Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027")).toHaveLength(2);
   });
 
