@@ -180,6 +180,20 @@ describe("media listings read from stored rows", () => {
     expect(pontianak?.author).toBe("Khoiril Arif Ya'qob");
     expect(pontianak?.title).toBe("Careers of 5 Zodiac Signs Predicted to Soar in 2027, With Chances of Promotion and New Jobs");
 
+    const kompas = lateDecember.find((item) => item.externalUrl.includes("lifestyle.kompas.com/read/2026/12/19/163943420"));
+    expect(kompas?.year).toBe(2027);
+    expect(kompas?.displayDate).toBe("19 Dec 2026");
+    expect(kompas?.author).toBe("Devi Pattricia");
+    expect(kompas?.outlet).toBe("Kompas.com (Indonesia)");
+    expect(kompas?.title).toBe("Mengenal Karakter Shio Anjing, Setia, Pemberani, dan Keras Kepala");
+    expect(kompas?.excerpt).toBe(kompas?.title);
+    expect(lateDecember.filter((item) => item.outlet === "Daily Tribune" && item.year === 2027).map((item) => item.title).sort()).toEqual([
+      "Fire Sheep year favors steady growth, says Marites Allen",
+      "Fire and accountability",
+      "Sara's high-stakes gamble",
+      "Slowing down in 2027"
+    ]);
+
     const destaraCards = assemblePublishedArticles([
       row({
         id: "blob-destara",

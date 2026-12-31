@@ -434,6 +434,14 @@ export const FIRE_SHEEP_COVERAGE: CoverageRow[] = [
     iso: "2026-12-28"
   }),
   row({
+    id: "coverage-kompas-2027",
+    outlet: "Kompas.com (Indonesia)",
+    author: "Devi Pattricia",
+    title: "Mengenal Karakter Shio Anjing, Setia, Pemberani, dan Keras Kepala",
+    url: "https://lifestyle.kompas.com/read/2026/12/19/163943420/mengenal-karakter-shio-anjing-setia-pemberani-dan-keras-kepala",
+    iso: "2026-12-19"
+  }),
+  row({
     id: "coverage-destara-2026",
     outlet: "The Manila Times",
     author: "Marites Allen",
