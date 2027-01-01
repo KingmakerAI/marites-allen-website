@@ -20,6 +20,8 @@ export type CoverageRow = {
   watch?: boolean;
   /** Also list under the 27 November 2026 press conference. */
   nov27?: boolean;
+  /** Local press photo shown on the Media card. */
+  imageUrl?: string;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -442,6 +444,26 @@ export const FIRE_SHEEP_COVERAGE: CoverageRow[] = [
     iso: "2026-12-19"
   }),
   row({
+    id: "coverage-manila-times-lunar-2027",
+    outlet: "The Manila Times (Philippines)",
+    author: "Rhea Manila Santos",
+    title: "Practice patience, build up credibility in Lunar New Year says Maritess Allen",
+    url: "https://www.manilatimes.net/2027/01/01/entertainment-lifestyle/show-times/practice-patience-build-up-credibility-in-lunar-new-year-says-maritess-allen/2499451",
+    iso: "2027-01-01",
+    imageUrl: "/images/press/manila-times-2027-practice-patience.jpg"
+  }),
+  row({
+    id: "coverage-abscbn-lucky-colors-2027",
+    outlet: "ABS-CBN News (Philippines)",
+    author: "Gretchen Fullido",
+    title:
+      'PASOK BA ANG FAVORITE COLOR MO? Ibinahagi ni feng shui expert Marites Allen ang outlook niya ng mga "maswerteng" kulay sa 2027.',
+    url: "https://x.com/ABSCBNNews/status/2138663334308462676",
+    iso: "2026-12-31",
+    watch: true,
+    imageUrl: "/images/press/abscbn-news-2027-lucky-colors.jpg"
+  }),
+  row({
     id: "coverage-destara-2026",
     outlet: "The Manila Times",
     author: "Marites Allen",
@@ -484,7 +506,8 @@ export function coverageArticle(item: CoverageRow): Article {
     seoTitle: headline.slice(0, 70),
     seoDescription: headline.slice(0, 180),
     updatedAt: "2026-12-17T00:00:00.000Z",
-    displayDate: displayDateFromIso(item.iso)
+    displayDate: displayDateFromIso(item.iso),
+    imageUrl: item.imageUrl
   };
 }
 
@@ -510,7 +533,8 @@ export function applyCoverageFiling(article: Article): Article {
       year: known.year,
       month: monthFromIso(known.iso),
       displayDate: displayDateFromIso(known.iso),
-      externalUrl: known.url
+      externalUrl: known.url,
+      imageUrl: known.imageUrl || article.imageUrl
     };
   }
   if (isDestaraStub(article)) {
@@ -558,6 +582,7 @@ type ArchiveFeature = {
   linkCheck?: string;
   note?: string | null;
   sources?: string[];
+  imageUrl?: string;
 };
 
 type ArchiveShape = {
@@ -597,7 +622,8 @@ function featureFromRow(item: CoverageRow): ArchiveFeature {
     onSiteAlready: false,
     linkCheck: "200",
     note: null,
-    sources: ["web"]
+    sources: ["web"],
+    ...(item.imageUrl ? { imageUrl: item.imageUrl } : {})
   };
 }
 

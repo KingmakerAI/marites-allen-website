@@ -9,6 +9,7 @@ export type ArchiveFeature = {
   url: string | null;
   type: string;
   status: string;
+  imageUrl?: string;
 };
 
 export type ArchiveEvent = {
