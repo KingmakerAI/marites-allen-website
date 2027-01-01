@@ -1,4 +1,5 @@
 import data from "@/data/vietnam-reposts.json";
+import shots from "@/data/vietnam-repost-shots.json";
 import { normalizeStoryUrl } from "@/lib/forecast-archive";
 
 export type VietnamRepost = {
@@ -7,7 +8,12 @@ export type VietnamRepost = {
   language: string;
   originalUrl: string;
   slug: string;
+  thumb?: string;
+  full?: string;
 };
+
+type ShotMap = Record<string, { thumb: string; full: string }>;
+const shotMap = shots as ShotMap;
 
 type RepostFile = {
   originals: string[];
@@ -43,7 +49,13 @@ function postId(url: string) {
 export function repostsForOriginal(url: string) {
   const id = postId(url);
   if (!id) return [];
-  return file.reposts.filter((item) => postId(item.originalUrl) === id);
+  return file.reposts
+    .filter((item) => postId(item.originalUrl) === id)
+    .map((item) => ({ ...item, ...shotMap[item.url] }));
+}
+
+export function repostShots() {
+  return shotMap;
 }
 
 export function originalsMissingFrom(urls: string[]) {

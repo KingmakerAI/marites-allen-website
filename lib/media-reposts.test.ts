@@ -7,8 +7,11 @@ import {
   repostsForOriginal,
   vietnamRepostLanguages,
   vietnamRepostSummary,
-  vietnamReposts
+  vietnamReposts,
+  repostShots
 } from "./media-reposts";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 describe("vietnam.vn reposts and social posts", () => {
   it("matches every held repost to an original already on the media list", () => {
@@ -45,6 +48,15 @@ describe("vietnam.vn reposts and social posts", () => {
     }
     expect([...counts.values()].sort((a, b) => b - a)).toEqual([32, 16, 16, 16, 16, 16, 16, 16, 4, 2]);
     expect(repostsForOriginal("https://znews.vn/4-con-giap-pham-thai-tue-nam-2027-post1700718.html")).toHaveLength(32);
+    const shots = repostShots();
+    expect(Object.keys(shots)).toHaveLength(150);
+    for (const repost of vietnamReposts()) {
+      const shot = shots[repost.url];
+      expect(shot?.thumb).toMatch(/^\/images\/press\/reposts\/thumb\/.+\.webp$/);
+      expect(shot?.full).toMatch(/^\/images\/press\/reposts\/full\/.+\.webp$/);
+      expect(existsSync(join(process.cwd(), "public", shot!.thumb.replace(/^\//, "")))).toBe(true);
+      expect(existsSync(join(process.cwd(), "public", shot!.full.replace(/^\//, "")))).toBe(true);
+    }
   });
 
   it("adds the held social posts without putting vietnam.vn on the article list", () => {
