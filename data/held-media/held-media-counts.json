@@ -1,0 +1,17 @@
+{
+  "csvRows": 224,
+  "genuineArticlesAdded": 17,
+  "genuineArticlesAddedByYear": {
+    "2027": 16,
+    "2022": 1
+  },
+  "vietnamVnHeld": 150,
+  "socialHeld": 34,
+  "duplicatesSkipped": 21,
+  "leftOutForOtherPr": 2,
+  "notes": [
+    "Held files are not wired into /media.",
+    "ABS-CBN X status 2138663334308462676 is excluded from the held social set because the other PR covers that Salubong 2027 piece.",
+    "The Manila Times 1 Jan 2027 article is excluded because the other PR is adding it."
+  ]
+}
