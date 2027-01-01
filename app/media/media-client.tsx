@@ -31,7 +31,7 @@ export type PressItem = {
   kind?: "story" | "video";
   youtubeId?: string | null;
   imageUrl?: string;
-  reposts?: { url: string; title: string; language: string }[];
+  reposts?: { url: string; title: string; language: string; thumb?: string; full?: string }[];
 };
 
 function chipStyle(active: boolean): CSSProperties {
@@ -156,8 +156,28 @@ function PressCard({ item }: { item: PressItem }) {
   );
 }
 
-function RepostList({ reposts }: { reposts: { url: string; title: string; language: string }[] }) {
+function RepostList({
+  reposts
+}: {
+  reposts: { url: string; title: string; language: string; thumb?: string; full?: string }[];
+}) {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<(typeof reposts)[number] | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActive(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active]);
+
   return (
     <div style={{ padding: "0 8px 4px" }}>
       <button
@@ -178,16 +198,130 @@ function RepostList({ reposts }: { reposts: { url: string; title: string; langua
         Also reported by · Reposted {reposts.length} {reposts.length === 1 ? "time" : "times"}
       </button>
       {open ? (
-        <ul style={{ margin: "4px 0 0", paddingLeft: 18, display: "grid", gap: 4 }}>
+        <ul
+          style={{
+            listStyle: "none",
+            margin: "8px 0 0",
+            padding: 0,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(132px, 1fr))",
+            gap: 10
+          }}
+        >
           {reposts.map((repost) => (
-            <li key={repost.url} style={{ fontSize: 13, lineHeight: 1.4 }}>
-              <a href={repost.url} target="_blank" rel="noopener noreferrer" style={{ color: "#143d31" }}>
-                {repost.language}: {repost.title}
-              </a>
+            <li key={repost.url}>
+              <button
+                type="button"
+                onClick={() => setActive(repost)}
+                style={{
+                  display: "grid",
+                  gap: 6,
+                  width: "100%",
+                  padding: 0,
+                  border: 0,
+                  background: "transparent",
+                  textAlign: "left",
+                  cursor: "pointer",
+                  color: "#143d31"
+                }}
+              >
+                {repost.thumb ? (
+                  // Local press screenshot. Kept as a plain image so the grid can lazy-load only after expand.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={repost.thumb}
+                    alt=""
+                    width={400}
+                    height={281}
+                    loading="lazy"
+                    decoding="async"
+                    style={{
+                      width: "100%",
+                      height: "auto",
+                      aspectRatio: "400 / 281",
+                      objectFit: "cover",
+                      objectPosition: "top",
+                      borderRadius: 8,
+                      border: "1px solid rgba(20,61,49,0.12)",
+                      background: "#efe6d4"
+                    }}
+                  />
+                ) : null}
+                <span style={{ fontSize: 12, fontWeight: 700 }}>{repost.language}</span>
+              </button>
             </li>
           ))}
         </ul>
       ) : null}
+      {mounted && active
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${active.language} vietnam.vn screenshot`}
+              onClick={() => setActive(null)}
+              style={{
+                position: "fixed",
+                inset: 0,
+                zIndex: 80,
+                background: "rgba(12, 28, 22, 0.72)",
+                display: "grid",
+                placeItems: "center",
+                padding: 16
+              }}
+            >
+              <div
+                onClick={(event) => event.stopPropagation()}
+                style={{
+                  width: "min(960px, 100%)",
+                  maxHeight: "92vh",
+                  overflow: "auto",
+                  background: "#fffdf8",
+                  borderRadius: 14,
+                  padding: 14,
+                  display: "grid",
+                  gap: 10
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
+                  <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "#143d31" }}>
+                    {active.language}: {active.title}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActive(null)}
+                    style={{
+                      minHeight: 44,
+                      minWidth: 44,
+                      border: "1px solid rgba(20,61,49,0.2)",
+                      borderRadius: 99,
+                      background: "#fff",
+                      color: "#143d31",
+                      fontWeight: 700,
+                      cursor: "pointer"
+                    }}
+                  >
+                    Close
+                  </button>
+                </div>
+                {active.full ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={active.full}
+                    alt={`${active.language} screenshot of the vietnam.vn repost`}
+                    width={1280}
+                    height={900}
+                    style={{ width: "100%", height: "auto", borderRadius: 8 }}
+                  />
+                ) : null}
+                <a href={active.url} target="_blank" rel="noopener noreferrer" style={{ color: "#143d31", fontWeight: 700 }}>
+                  Open the live vietnam.vn page
+                </a>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }
