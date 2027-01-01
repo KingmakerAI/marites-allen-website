@@ -54,5 +54,10 @@ describe("vietnam.vn reposts and social posts", () => {
     expect(social).toHaveLength(34);
     expect(social.every((item) => item.year === 2027)).toBe(true);
     expect(listed.some((item) => item.externalUrl.includes("x.com/ABSCBNNews/status/2138663334308462676"))).toBe(false);
+    const blackFrames = social.filter((item) =>
+      ["held-social-050", "held-social-051", "held-social-052"].includes(item.id)
+    );
+    expect(blackFrames).toHaveLength(3);
+    expect(blackFrames.every((item) => item.imageUrl === "/images/zip/marites-1.webp")).toBe(true);
   });
 });

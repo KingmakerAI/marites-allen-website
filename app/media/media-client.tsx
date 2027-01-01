@@ -909,7 +909,11 @@ export default function MediaPage({
             {folders.map((folder) => {
               const active = selectedCategory === folder.slug;
               return (
-                <Link key={folder.slug} href={`/media?category=${folder.slug}`} style={chipStyle(active)}>
+                <Link
+                  key={folder.slug}
+                  href={selectedYear ? `/media?category=${folder.slug}&year=${selectedYear}` : `/media?category=${folder.slug}`}
+                  style={chipStyle(active)}
+                >
                   {folder.name}{" "}
                   <span style={{ color: active ? "#143d31" : "var(--gold-ink)", fontWeight: 400 }}>({folder.count})</span>
                 </Link>
