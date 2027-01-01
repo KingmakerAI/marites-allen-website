@@ -87,6 +87,23 @@ describe("forecast years", () => {
     expect(features.some((item) => item.url?.includes("phunumoi.net.vn/bac-thay-phong-thuy-du-bao-3-con-giap") && item.date === "2026-12-29")).toBe(true);
     expect(features.some((item) => item.url?.includes("pontianakpost.jawapos.com") && item.date === "2026-12-28")).toBe(true);
     expect(features.some((item) => item.url?.includes("lifestyle.kompas.com/read/2026/12/19/163943420") && item.date === "2026-12-19")).toBe(true);
+    expect(
+      features.some(
+        (item) =>
+          item.url?.includes("manilatimes.net/2027/01/01/entertainment-lifestyle/show-times/practice-patience-build-up-credibility-in-lunar-new-year-says-maritess-allen/2499451") &&
+          item.date === "2027-01-01" &&
+          item.imageUrl === "/images/press/manila-times-2027-practice-patience.jpg"
+      )
+    ).toBe(true);
+    expect(
+      features.some(
+        (item) =>
+          item.url === "https://x.com/ABSCBNNews/status/2138663334308462676" &&
+          item.date === "2026-12-31" &&
+          item.type === "tv" &&
+          item.imageUrl === "/images/press/abscbn-news-2027-lucky-colors.jpg"
+      )
+    ).toBe(true);
     expect(features.filter((item) => item.title === "Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027")).toHaveLength(2);
   });
 
@@ -145,5 +162,29 @@ describe("latest story", () => {
       { year: 2010, m: 2, outlet: "Sun.Star Cebu", kind: "story", title: "Solid to liquid" }
     ]);
     expect(latest?.title).toBe("Fire Sheep year favors steady growth, says Marites Allen");
+  });
+
+  it("ranks a January 2027 story ahead of December 2026 coverage filed under 2027", () => {
+    const latest = pickLatestStory([
+      {
+        year: 2027,
+        m: 12,
+        day: 31,
+        month: "31 Dec 2026",
+        outlet: "ABS-CBN News (Philippines)",
+        kind: "story",
+        title: "Lucky colors"
+      },
+      {
+        year: 2027,
+        m: 1,
+        day: 1,
+        month: "1 Jan 2027",
+        outlet: "The Manila Times (Philippines)",
+        kind: "story",
+        title: "Practice patience"
+      }
+    ]);
+    expect(latest?.title).toBe("Practice patience");
   });
 });

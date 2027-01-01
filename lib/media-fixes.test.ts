@@ -187,6 +187,32 @@ describe("media listings read from stored rows", () => {
     expect(kompas?.outlet).toBe("Kompas.com (Indonesia)");
     expect(kompas?.title).toBe("Mengenal Karakter Shio Anjing, Setia, Pemberani, dan Keras Kepala");
     expect(kompas?.excerpt).toBe(kompas?.title);
+
+    const manilaTimes = lateDecember.find((item) =>
+      item.externalUrl.includes("manilatimes.net/2027/01/01/entertainment-lifestyle/show-times/practice-patience-build-up-credibility-in-lunar-new-year-says-maritess-allen/2499451")
+    );
+    expect(manilaTimes?.year).toBe(2027);
+    expect(manilaTimes?.displayDate).toBe("1 Jan 2027");
+    expect(manilaTimes?.author).toBe("Rhea Manila Santos");
+    expect(manilaTimes?.outlet).toBe("The Manila Times (Philippines)");
+    expect(manilaTimes?.title).toBe("Practice patience, build up credibility in Lunar New Year says Maritess Allen");
+    expect(manilaTimes?.excerpt).toBe(manilaTimes?.title);
+    expect(manilaTimes?.ctaLabel).toBe("Read");
+    expect(manilaTimes?.categoryId).toBe("cat-press");
+    expect(manilaTimes?.imageUrl).toBe("/images/press/manila-times-2027-practice-patience.jpg");
+
+    const luckyColors = lateDecember.find((item) => item.externalUrl === "https://x.com/ABSCBNNews/status/2138663334308462676");
+    expect(luckyColors?.year).toBe(2027);
+    expect(luckyColors?.displayDate).toBe("31 Dec 2026");
+    expect(luckyColors?.author).toBe("Gretchen Fullido");
+    expect(luckyColors?.outlet).toBe("ABS-CBN News (Philippines)");
+    expect(luckyColors?.title).toBe(
+      'PASOK BA ANG FAVORITE COLOR MO? Ibinahagi ni feng shui expert Marites Allen ang outlook niya ng mga "maswerteng" kulay sa 2027.'
+    );
+    expect(luckyColors?.excerpt).toBe(luckyColors?.title);
+    expect(luckyColors?.ctaLabel).toBe("Watch");
+    expect(luckyColors?.categoryId).toBe("cat-tv");
+    expect(luckyColors?.imageUrl).toBe("/images/press/abscbn-news-2027-lucky-colors.jpg");
     expect(lateDecember.filter((item) => item.outlet === "Daily Tribune" && item.year === 2027).map((item) => item.title).sort()).toEqual([
       "Fire Sheep year favors steady growth, says Marites Allen",
       "Fire and accountability",

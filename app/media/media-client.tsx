@@ -12,6 +12,7 @@ import type { CopyVideo } from "@/lib/cms/copy-lines";
 import { emailOk } from "@/lib/site-data";
 import { UndatedMediaList } from "@/components/year-videos";
 import type { YearVideo } from "@/lib/ma-videos";
+import { publicationSortValue } from "@/lib/media-latest";
 
 export type PressItem = {
   year: number;
@@ -423,7 +424,7 @@ export default function MediaPage({
     return shown.map((y) => {
       const items = visiblePress
         .filter((p) => p.year === y)
-        .sort((a, b) => b.m - a.m || (b.day || 0) - (a.day || 0) || a.outlet.localeCompare(b.outlet));
+        .sort((a, b) => publicationSortValue(b) - publicationSortValue(a) || a.outlet.localeCompare(b.outlet));
       return {
         year: String(y),
         id: `y${y}`,

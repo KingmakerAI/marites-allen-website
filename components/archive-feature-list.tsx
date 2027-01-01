@@ -19,13 +19,28 @@ function PaperFeature({ item }: { item: ArchiveFeature }) {
 
 function LiveFeature({ item }: { item: ArchiveFeature }) {
   return (
-    <article className="archive-item">
-      <a href={item.url || undefined} target="_blank" rel="noopener noreferrer">
-        {item.title}
-      </a>
-      <p style={{ margin: "6px 0 0", fontSize: 13, color: "#5f6b60" }}>
-        {item.outlet} · {formatArchiveDate(item.date)}
-      </p>
+    <article className="archive-item" style={item.imageUrl ? { display: "flex", gap: 14, alignItems: "center" } : undefined}>
+      {item.imageUrl ? (
+        // Local press photo stored with the coverage entry.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={item.imageUrl}
+          alt=""
+          width={160}
+          height={106}
+          loading="lazy"
+          decoding="async"
+          style={{ width: 160, height: 106, objectFit: "cover", borderRadius: 10, flex: "0 0 auto" }}
+        />
+      ) : null}
+      <div>
+        <a href={item.url || undefined} target="_blank" rel="noopener noreferrer">
+          {item.title}
+        </a>
+        <p style={{ margin: "6px 0 0", fontSize: 13, color: "#5f6b60" }}>
+          {item.outlet} · {formatArchiveDate(item.date)}
+        </p>
+      </div>
     </article>
   );
 }
