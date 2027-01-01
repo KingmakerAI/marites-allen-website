@@ -31,6 +31,7 @@ export type PressItem = {
   kind?: "story" | "video";
   youtubeId?: string | null;
   imageUrl?: string;
+  reposts?: { url: string; title: string; language: string }[];
 };
 
 function chipStyle(active: boolean): CSSProperties {
@@ -91,7 +92,9 @@ function PressCard({ item }: { item: PressItem }) {
     border: "1px solid rgba(20,61,49,0.1)",
     borderRadius: 14,
     padding: "16px 20px",
-    boxShadow: "0 8px 22px -18px rgba(20,60,45,0.3)"
+    boxShadow: "0 8px 22px -18px rgba(20,60,45,0.3)",
+    color: "inherit",
+    textDecoration: "none"
   };
   const body = (
     <>
@@ -135,17 +138,57 @@ function PressCard({ item }: { item: PressItem }) {
       <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--gold-ink)", whiteSpace: "nowrap" }}>{item.cta} →</span>
     </>
   );
-  if (external) {
-    return (
-      <a href={item.url} target="_blank" rel="noopener noreferrer" style={style}>
-        {body}
-      </a>
-    );
-  }
-  return (
+  const story = external ? (
+    <a href={item.url} target="_blank" rel="noopener noreferrer" style={style}>
+      {body}
+    </a>
+  ) : (
     <Link href={item.url} style={style}>
       {body}
     </Link>
+  );
+  if (!item.reposts?.length) return story;
+  return (
+    <article style={{ display: "grid", gap: 6 }}>
+      {story}
+      <RepostList reposts={item.reposts} />
+    </article>
+  );
+}
+
+function RepostList({ reposts }: { reposts: { url: string; title: string; language: string }[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ padding: "0 8px 4px" }}>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        style={{
+          background: "transparent",
+          border: 0,
+          minHeight: 44,
+          padding: "8px 0",
+          color: "#3d5348",
+          fontSize: 13,
+          fontWeight: 700,
+          cursor: "pointer"
+        }}
+      >
+        Also reported by · Reposted {reposts.length} {reposts.length === 1 ? "time" : "times"}
+      </button>
+      {open ? (
+        <ul style={{ margin: "4px 0 0", paddingLeft: 18, display: "grid", gap: 4 }}>
+          {reposts.map((repost) => (
+            <li key={repost.url} style={{ fontSize: 13, lineHeight: 1.4 }}>
+              <a href={repost.url} target="_blank" rel="noopener noreferrer" style={{ color: "#143d31" }}>
+                {repost.language}: {repost.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }
 
@@ -321,7 +364,8 @@ function YearDirectory({
 const FILTERS = [
   { slug: "press", name: "Press" },
   { slug: "television", name: "Television" },
-  { slug: "video", name: "Video" }
+  { slug: "video", name: "Video" },
+  { slug: "social", name: "Social and video" }
 ];
 
 const FALLBACK_VIDEOS: CopyVideo[] = [
@@ -381,7 +425,8 @@ export default function MediaPage({
   contact,
   category = "",
   year = "",
-  undated = []
+  undated = [],
+  repostSummary
 }: {
   press: PressItem[];
   undated?: YearVideo[];
@@ -395,6 +440,7 @@ export default function MediaPage({
   contact?: { email: string; phone: string };
   category?: string;
   year?: string;
+  repostSummary?: { repostCount: number; languageCount: number };
 }) {
   const [pressName, setPressName] = useState("");
   const [pressOutlet, setPressOutlet] = useState("");
@@ -440,10 +486,12 @@ export default function MediaPage({
       return a.name.localeCompare(b.name);
     });
   }, [press]);
-  const visiblePress = useMemo(
-    () => (selectedCategory ? press.filter((item) => item.categorySlug === selectedCategory) : press),
-    [press, selectedCategory]
-  );
+  const articlePress = useMemo(() => press.filter((item) => item.categorySlug !== "social"), [press]);
+  const visiblePress = useMemo(() => {
+    if (selectedCategory === "social") return press.filter((item) => item.categorySlug === "social");
+    if (selectedCategory) return articlePress.filter((item) => item.categorySlug === selectedCategory);
+    return articlePress;
+  }, [press, articlePress, selectedCategory]);
 
   const groupedPress = useMemo(() => {
     const present = new Set(visiblePress.map((item) => item.year));
@@ -856,7 +904,7 @@ export default function MediaPage({
         {folders.length > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "0 0 18px" }} aria-label="Story type">
             <Link href="/media" style={chipStyle(!selectedCategory)}>
-              All <span style={{ color: selectedCategory ? "var(--gold-ink)" : "#143d31", fontWeight: 400 }}>({press.length})</span>
+              All <span style={{ color: selectedCategory ? "var(--gold-ink)" : "#143d31", fontWeight: 400 }}>({articlePress.length})</span>
             </Link>
             {folders.map((folder) => {
               const active = selectedCategory === folder.slug;
@@ -869,6 +917,11 @@ export default function MediaPage({
             })}
           </div>
         )}
+        {selectedYear === 2027 && selectedCategory !== "social" && repostSummary ? (
+          <p style={{ fontSize: 14.5, color: "#3d5348", margin: "0 0 14px", fontWeight: 700 }}>
+            Reposted {repostSummary.repostCount} times in {repostSummary.languageCount} languages
+          </p>
+        ) : null}
         <p style={{ fontSize: 14.5, color: "#6b7268", margin: "0 0 18px" }}>Jump to a year:</p>
 
         {groupedPress.length === 0 && (
@@ -898,7 +951,7 @@ export default function MediaPage({
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {Array.from({ length: 2027 - 2004 + 1 }, (_, index) => 2027 - index).map((y) => {
               const active = selectedYear === y;
-              const count = press.filter((item) => item.year === y && (!selectedCategory || item.categorySlug === selectedCategory)).length;
+              const count = visiblePress.filter((item) => item.year === y).length;
               const params = new URLSearchParams();
               if (selectedCategory) params.set("category", selectedCategory);
               params.set("year", String(y));
