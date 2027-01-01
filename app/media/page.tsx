@@ -8,6 +8,7 @@ import { normalizeStoryTitle, normalizeStoryUrl } from "@/lib/forecast-archive";
 import { isZnewsBilingualArticle } from "@/lib/cms/znews-2027";
 import { mediaPageVideos, undatedMedia } from "@/lib/ma-videos";
 import { pickLatestStory } from "@/lib/media-latest";
+import { repostsForOriginal, vietnamRepostSummary } from "@/lib/media-reposts";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import MediaClient, { type PressItem } from "./media-client";
 
@@ -70,6 +71,7 @@ export default async function MediaPage({
   const folders = new Map((await listCategories()).map((cat) => [cat.id, cat]));
   const copy = pageCopy.mediaPage;
   const press: PressItem[] = articles.map((a) => {
+    const social = a.categoryId === "cat-social" || a.tags.includes("social") || a.id.startsWith("held-social-");
     const folder = a.categoryId ? folders.get(a.categoryId) : undefined;
     return {
       year: a.year,
@@ -79,13 +81,14 @@ export default async function MediaPage({
       quote: a.title || a.excerpt,
       cta: isZnewsBilingualArticle(a) ? "Read the story" : a.ctaLabel,
       url: isZnewsBilingualArticle(a) ? `/articles/${a.slug}` : a.externalUrl || `/articles/${a.slug}`,
-      category: folder?.name || "",
-      categorySlug: folder?.slug || "",
+      category: social ? "Social and video" : folder?.name || "",
+      categorySlug: social ? "social" : folder?.slug || "",
       slug: a.slug,
       placeholder: a.tags.includes("placeholder"),
       day: storyDay(a.displayDate),
       kind: "story" as const,
-      imageUrl: a.imageUrl
+      imageUrl: a.imageUrl,
+      reposts: social ? [] : repostsForOriginal(a.externalUrl || "")
     };
   });
   const seenTitles = new Set(press.map((item) => normalizeStoryTitle(item.quote)));
@@ -119,7 +122,8 @@ export default async function MediaPage({
       youtubeId: video.youtubeId
     });
   }
-  const latest = pickLatestStory(press);
+  const latest = pickLatestStory(press.filter((item) => item.categorySlug !== "social"));
+  const repostSummary = vietnamRepostSummary();
   return (
     <>
       <JsonLd
@@ -142,6 +146,7 @@ export default async function MediaPage({
           category={category}
           year={year}
           undated={undatedMedia()}
+          repostSummary={repostSummary}
         />
       </Suspense>
     </>

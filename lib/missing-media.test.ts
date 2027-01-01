@@ -4,7 +4,7 @@ import { publicationSortValue } from "./media-latest";
 import { missingMediaRows, usableMediaImage } from "./missing-media";
 
 describe("missing genuine media articles", () => {
-  it("adds the genuine articles and leaves social, vietnam.vn, and the other PR items out", () => {
+  it("adds the genuine articles and leaves vietnam.vn and the other PR items out", () => {
     const listed = assemblePublishedArticles([]);
     const added = missingMediaRows();
     expect(added).toHaveLength(17);
