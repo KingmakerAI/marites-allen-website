@@ -53,7 +53,8 @@ describe("vietnam.vn reposts and social posts", () => {
     expect(heldSocialRows()).toHaveLength(34);
     expect(social).toHaveLength(34);
     expect(social.every((item) => item.year === 2027)).toBe(true);
-    expect(listed.some((item) => item.externalUrl.includes("x.com/ABSCBNNews/status/2138663334308462676"))).toBe(false);
+    expect(listed.some((item) => item.externalUrl.includes("x.com/ABSCBNNews/status/2138663334308462676"))).toBe(true);
+    expect(social.some((item) => item.externalUrl.includes("x.com/ABSCBNNews/status/2138663334308462676"))).toBe(false);
     const blackFrames = social.filter((item) =>
       ["held-social-050", "held-social-051", "held-social-052"].includes(item.id)
     );
