@@ -157,11 +157,12 @@ function article(url: string, title: string): Article {
 describe("latest story", () => {
   it("keeps the newest story ahead of a later video", () => {
     const latest = pickLatestStory([
-      { year: 2026, m: 11, outlet: "Daily Tribune", kind: "story", title: "Fire Sheep year favors steady growth, says Marites Allen" },
+      { year: 2026, m: 11, day: 6, outlet: "Daily Tribune", kind: "story", title: "Fire Sheep year favors steady growth, says Marites Allen" },
+      { year: 2026, m: 12, day: 30, outlet: "Pontianak Post", kind: "story", title: "5 Shio yang Diramal Beruntung Berkarier Jadi PNS pada 2027" },
       { year: 2026, m: 11, outlet: "YouTube", kind: "video", title: "A later November upload" },
       { year: 2010, m: 2, outlet: "Sun.Star Cebu", kind: "story", title: "Solid to liquid" }
     ]);
-    expect(latest?.title).toBe("Fire Sheep year favors steady growth, says Marites Allen");
+    expect(latest?.title).toBe("5 Shio yang Diramal Beruntung Berkarier Jadi PNS pada 2027");
   });
 
   it("ranks a January 2027 story ahead of December 2026 coverage filed under 2027", () => {

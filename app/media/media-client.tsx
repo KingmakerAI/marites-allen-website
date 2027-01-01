@@ -13,6 +13,7 @@ import { emailOk } from "@/lib/site-data";
 import { UndatedMediaList } from "@/components/year-videos";
 import type { YearVideo } from "@/lib/ma-videos";
 import { publicationSortValue } from "@/lib/media-latest";
+const MEDIA_FALLBACK_IMAGE = "/images/zip/marites-1.webp";
 
 export type PressItem = {
   year: number;
@@ -44,6 +45,29 @@ function chipStyle(active: boolean): CSSProperties {
   };
 }
 
+function PressImage({ src }: { src: string }) {
+  const [current, setCurrent] = useState(src);
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    // Publisher CDN photo. next/image would proxy a host we do not control.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={current}
+      alt=""
+      width={160}
+      height={106}
+      loading="lazy"
+      decoding="async"
+      onError={() => {
+        if (current !== MEDIA_FALLBACK_IMAGE) setCurrent(MEDIA_FALLBACK_IMAGE);
+        else setHidden(true);
+      }}
+      style={{ width: 160, height: 106, objectFit: "cover", borderRadius: 10, flex: "0 0 auto", background: "#efe6d4" }}
+    />
+  );
+}
+
 function PressCard({ item }: { item: PressItem }) {
   if (item.placeholder || !item.url) {
     return (
@@ -71,19 +95,7 @@ function PressCard({ item }: { item: PressItem }) {
   };
   const body = (
     <>
-      {item.imageUrl ? (
-        // Publisher CDN photo. next/image would proxy a host we do not control.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={item.imageUrl}
-          alt=""
-          width={160}
-          height={106}
-          loading="lazy"
-          decoding="async"
-          style={{ width: 160, height: 106, objectFit: "cover", borderRadius: 10, flex: "0 0 auto" }}
-        />
-      ) : null}
+      {item.imageUrl ? <PressImage src={item.imageUrl} /> : null}
       <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold-ink)", minWidth: item.month.length > 6 ? 108 : 56, whiteSpace: "nowrap" }}>
         {item.month}
       </span>
@@ -225,15 +237,19 @@ function VideoThumb({ item }: { item: PressItem }) {
   );
 }
 
+const YEAR_PAGE_SIZE = 24;
+
 function YearDirectory({
   group
 }: {
   group: { year: string; id: string; items: PressItem[]; label: string };
 }) {
   const [open, setOpen] = useState(false);
+  const [limit, setLimit] = useState(YEAR_PAGE_SIZE);
   const videos = group.items.filter((item) => item.kind === "video");
   const shown = new Set((open ? videos : videos.slice(0, 12)).map((item) => item.slug));
   const visible = group.items.filter((item) => item.kind !== "video" || shown.has(item.slug));
+  const paged = visible.slice(0, limit);
   return (
     <div id={group.id} style={{ paddingTop: 24, scrollMarginTop: 150 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
@@ -244,8 +260,8 @@ function YearDirectory({
         <span style={{ fontSize: 12, color: "#8a8a80", whiteSpace: "nowrap" }}>{group.label}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        {visible.length ? (
-          visible.map((item) =>
+        {paged.length ? (
+          paged.map((item) =>
             item.kind === "video" && item.youtubeId ? (
               <VideoThumb key={item.slug} item={item} />
             ) : (
@@ -262,6 +278,24 @@ function YearDirectory({
           </article>
         )}
       </div>
+      {visible.length > limit ? (
+        <button
+          type="button"
+          onClick={() => setLimit((count) => count + YEAR_PAGE_SIZE)}
+          style={{
+            marginTop: 14,
+            background: "transparent",
+            border: "1px solid rgba(125,92,28,0.45)",
+            color: "var(--gold-ink)",
+            fontWeight: 700,
+            borderRadius: 999,
+            padding: "10px 18px",
+            cursor: "pointer"
+          }}
+        >
+          Show more {group.year} features ({visible.length - limit} left)
+        </button>
+      ) : null}
       {!open && videos.length > 12 ? (
         <button
           type="button"

@@ -1,6 +1,7 @@
 import type { Article } from "@/lib/cms/types";
 import { applyCoverageFiling, missingCoverageArticles } from "@/lib/fire-sheep-coverage";
 import { extraMediaArticles, normalizeStoryTitle, normalizeStoryUrl } from "@/lib/forecast-archive";
+import { missingMediaArticles } from "@/lib/missing-media";
 
 const SALLAN_TITLE = "Marites Allen's World of Feng Shui";
 const SALLAN_URL = "http://edwinsallan.blogspot.com/2009/12/world-of-feng-shui.html";
@@ -95,7 +96,8 @@ export function assemblePublishedArticles(stored: Article[]): Article[] {
   const fixed = applyMediaFixes(stored);
   const extras = extraMediaArticles(fixed);
   const withAbs = appendOnce([...fixed, ...extras], absCbn2027Story());
-  return oneDestaraColumn(missingCoverageArticles(withAbs).reduce(appendOnce, withAbs));
+  const withCoverage = missingCoverageArticles(withAbs).reduce(appendOnce, withAbs);
+  return oneDestaraColumn(missingMediaArticles(withCoverage).reduce(appendOnce, withCoverage));
 }
 
 function isFacebookProfile(article: Article) {
