@@ -79,7 +79,7 @@ export default async function HomePage() {
         }
         extras={pageCopy.home}
         showServices={Boolean(servicesSection)}
-        latestNews={newestMediaItems(articles, 6)}
+        latestNews={newestMediaItems(articles, 12)}
       />
     </>
   );

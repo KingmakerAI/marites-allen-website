@@ -22,7 +22,7 @@ export function newestMediaItems<
     imageUrl?: string;
     author?: string;
   }
->(articles: T[], limit = 6): HomeNewsItem[] {
+>(articles: T[], limit = 12): HomeNewsItem[] {
   const ranked = [...articles].sort((a, b) => {
     const left = publicationSortValue({
       year: a.year,

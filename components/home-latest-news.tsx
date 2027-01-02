@@ -17,7 +17,7 @@ export function HomeLatestNews({ items }: { items: HomeNewsItem[] }) {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 220px), 1fr))",
             gap: 16
           }}
         >
