@@ -31,6 +31,7 @@ export type PressItem = {
   kind?: "story" | "video";
   youtubeId?: string | null;
   imageUrl?: string;
+  summary?: string;
   reposts?: { url: string; title: string; language: string }[];
 };
 
@@ -134,6 +135,9 @@ function PressCard({ item }: { item: PressItem }) {
           {item.quote}
         </span>
         <span style={{ display: "block", fontSize: 13, color: "#6b7268", marginTop: 4 }}>{item.outlet}</span>
+        {item.summary ? (
+          <span style={{ display: "block", fontSize: 13.5, color: "#3d5348", marginTop: 4, lineHeight: 1.4 }}>{item.summary}</span>
+        ) : null}
       </span>
       <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--gold-ink)", whiteSpace: "nowrap" }}>{item.cta} →</span>
     </>
