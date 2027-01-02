@@ -168,7 +168,7 @@ describe("media listings read from stored rows", () => {
     expect(phunu[0]?.title).toBe("Feng Shui Expert Forecasts the 3 Luckiest Zodiac Signs of 2027");
     expect(cafefNew[0]?.author).toBe("Thùy Linh");
     expect(phunu[0]?.author).toBe("Thùy Linh");
-    expect(lateDecember.filter((item) => item.outlet === "CafeF" && item.year === 2027)).toHaveLength(3);
+    expect(lateDecember.filter((item) => item.outlet === "CafeF" && item.year === 2027)).toHaveLength(4);
 
     const fortune = lateDecember.find((item) => item.externalUrl.includes("fortuneidn.com/finance/shio-yang-akan-kaya-di-2027"));
     expect(fortune?.displayDate).toBe("29 Dec 2026");
