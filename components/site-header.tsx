@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { useCms } from "@/components/cms-provider";
+import { SocialIcons } from "@/components/social-icons";
 
 type Props = {
   compact?: boolean;
@@ -149,6 +150,10 @@ export function SiteHeader({ compact = false, bookAsLabel = false }: Props) {
           ))}
         </nav>
 
+        <div className="header-social desktop-only">
+          <SocialIcons />
+        </div>
+
         {bookAsLabel ? (
           <span
             className="bookNavBtn desktop-only"
@@ -219,6 +224,9 @@ export function SiteHeader({ compact = false, bookAsLabel = false }: Props) {
         <Link href="/annual-forecast" className="sub">
           All years
         </Link>
+        <div style={{ marginTop: 16 }}>
+          <SocialIcons />
+        </div>
         <Link href={bookHref} className="cta" title={bookLabel}>
           {bookLabel}
         </Link>

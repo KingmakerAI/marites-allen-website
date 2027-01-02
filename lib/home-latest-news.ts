@@ -21,6 +21,7 @@ export function newestMediaItems<
     displayDate?: string;
     imageUrl?: string;
     author?: string;
+    externalUrl?: string;
   }
 >(articles: T[], limit = 12): HomeNewsItem[] {
   const ranked = [...articles].sort((a, b) => {
@@ -45,6 +46,6 @@ export function newestMediaItems<
     outlet: article.author && article.author !== "Marites Allen" ? `${article.outlet} · ${article.author}` : article.outlet,
     dateLabel: article.displayDate || "",
     imageUrl: article.imageUrl || FALLBACK_IMAGE,
-    href: "/media"
+    href: article.externalUrl || "/media"
   }));
 }

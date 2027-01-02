@@ -1,0 +1,51 @@
+{
+  "heading": "Books and Almanac",
+  "intro": "The 2027 Almanac, Planner and Horoscope Guides by Marites Allen, for the Year of the Fire Sheep.",
+  "books": [
+    {
+      "id": "almanac",
+      "name": "Marites Allen 2027 Feng Shui Almanac",
+      "image": "/images/books/2027/almanac.webp",
+      "alt": "Marites Allen 2027 Feng Shui Almanac cover",
+      "buy": [
+        { "region": "Philippines", "href": "https://frigga.com.ph/products/marites-allen-feng-shui-almanac-2027" },
+        { "region": "United Kingdom", "href": "https://frigga.co.uk/products/marites-allen-almanac-2027" },
+        { "region": "United States", "href": "https://frigga-usa.com/products/marites-allen-almanac-2027" }
+      ]
+    },
+    {
+      "id": "planner",
+      "name": "Marites Allen 2027 Feng Shui Planner",
+      "image": "/images/books/2027/planner.webp",
+      "alt": "Marites Allen 2027 Feng Shui Planner cover",
+      "buy": [
+        { "region": "Philippines", "href": "https://frigga.com.ph/products/marites-allen-feng-shui-planner-2027" },
+        { "region": "United Kingdom", "href": "https://frigga.co.uk/products/marites-allen-feng-shui-planner-2027" },
+        { "region": "United States", "href": "https://frigga-usa.com/products/marites-allen-feng-shui-planner-2027" }
+      ]
+    }
+  ],
+  "guides": {
+    "name": "Marites Allen 2027 Horoscope Guides",
+    "note": "One Horoscope Guide for each of the 12 signs.",
+    "collections": [
+      { "region": "Philippines", "href": "https://frigga.com.ph/collections/books" },
+      { "region": "United Kingdom", "href": "https://frigga.co.uk/collections/books" },
+      { "region": "United States", "href": "https://frigga-usa.com/collections/books" }
+    ],
+    "signs": [
+      { "id": "rat", "label": "Rat", "image": "/images/books/2027/rat.webp", "href": "https://frigga.com.ph/products/rat-horoscope-guide-2027" },
+      { "id": "ox", "label": "Ox", "image": "/images/books/2027/ox.webp", "href": "https://frigga.com.ph/products/ox-horoscope-guide-2027" },
+      { "id": "tiger", "label": "Tiger", "image": "/images/books/2027/tiger.webp", "href": "https://frigga.com.ph/products/tiger-horoscope-guide-2027" },
+      { "id": "rabbit", "label": "Rabbit", "image": "/images/books/2027/rabbit.webp", "href": "https://frigga.com.ph/products/rabbit-horoscope-guide-2027" },
+      { "id": "dragon", "label": "Dragon", "image": "/images/books/2027/dragon.webp", "href": "https://frigga.com.ph/products/dragon-horoscope-guide-2027" },
+      { "id": "snake", "label": "Snake", "image": "/images/books/2027/snake.webp", "href": "https://frigga.com.ph/products/snake-horoscope-guide-2027" },
+      { "id": "horse", "label": "Horse", "image": "/images/books/2027/horse.webp", "href": "https://frigga.com.ph/products/horse-horoscope-guide-2027" },
+      { "id": "sheep", "label": "Sheep", "image": "/images/books/2027/sheep.webp", "href": "https://frigga.com.ph/products/sheep-horoscope-guide-2027" },
+      { "id": "monkey", "label": "Monkey", "image": "/images/books/2027/monkey.webp", "href": "https://frigga.com.ph/products/monkey-horoscope-guide-2027" },
+      { "id": "rooster", "label": "Rooster", "image": "/images/books/2027/rooster.webp", "href": "https://frigga.com.ph/products/rooster-horoscope-guide-2027" },
+      { "id": "dog", "label": "Dog", "image": "/images/books/2027/dog.webp", "href": "https://frigga.com.ph/products/dog-horoscope-guide-2027" },
+      { "id": "boar", "label": "Boar", "image": "/images/books/2027/boar.webp", "href": "https://frigga.com.ph/products/boar-horoscope-guide-2027" }
+    ]
+  }
+}

@@ -8,8 +8,12 @@ import { SiteHeader } from "@/components/site-header";
 import { HOME_SERVICES } from "@/lib/site-data";
 import type { HomeExtrasCopy } from "@/lib/cms/page-copy-types";
 import { cms } from "@/lib/cms/cms-attr";
-import { HomeLatestNews } from "@/components/home-latest-news";
+import { HomePress } from "@/components/home-press";
+import { HomeAppearances } from "@/components/home-appearances";
+import { HomeBooks } from "@/components/home-books";
 import type { HomeNewsItem } from "@/lib/home-latest-news";
+import type { HomeAppearance } from "@/lib/home-appearances";
+import type { HomeBooksCopy } from "@/lib/home-books";
 import { HERO_NEW } from "@/lib/public-copy";
 
 const HomeBelowFold = dynamic(() => import("./home-below-fold"), {
@@ -40,7 +44,11 @@ export default function HomePage({
   closing,
   extras,
   showServices = true,
-  latestNews = []
+  latestNews = [],
+  appearances = [],
+  upcomingEvents = [],
+  appearancesHeading = "Where to see her now",
+  books
 }: {
   faqs?: HomeFaq[];
   services?: typeof HOME_SERVICES;
@@ -51,6 +59,10 @@ export default function HomePage({
   extras?: HomeExtrasCopy;
   showServices?: boolean;
   latestNews?: HomeNewsItem[];
+  appearances?: HomeAppearance[];
+  upcomingEvents?: Array<{ id: string; title: string; whenLabel: string; whereLabel: string; href: string }>;
+  appearancesHeading?: string;
+  books?: HomeBooksCopy;
 }) {
   const pressLabel = extras?.pressLabel || "As featured in";
   const pressBadge = extras?.pressBadge || "Forbes · Tatler · ANC";
@@ -182,10 +194,11 @@ export default function HomePage({
               }}
             >
               <Image
-                src={hero?.imageUrl || "/images/zip/marites-1.webp"}
-                alt={hero?.imageAlt || "Marites Allen, Feng Shui Master"}
+                src={hero?.imageUrl || "/images/presscon/2026/01_2026-10-12_SPACES.webp"}
+                alt={hero?.imageAlt || "Marites Allen at the October 2026 press conference"}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 768px) 100vw, 420px"
                 style={{ objectFit: "cover", objectPosition: "50% 16%" }}
               />
@@ -217,40 +230,9 @@ export default function HomePage({
         </div>
       </section>
 
-      <Link href="/media" style={{ display: "block", background: "#efe8d8", borderBottom: "1px solid rgba(20,61,49,0.08)" }}>
-        <div
-          style={{
-            maxWidth: 1180,
-            margin: "0 auto",
-            padding: "18px clamp(18px,4vw,40px)",
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "clamp(16px,4vw,44px)"
-          }}
-        >
-          <span
-            style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#4a4740" }}
-            {...cms("home.pressLabel")}
-          >
-            {pressLabel}
-          </span>
-          {pressNames.map((name, i) => (
-            <span
-              key={name}
-              className="font-display"
-              style={{ fontSize: name === "Tatler" ? 19 : 17, color: "#63583a", fontStyle: name === "Tatler" ? "italic" : "normal" }}
-              {...cms(`home.pressNames.${i}`)}
-            >
-              {name}
-            </span>
-          ))}
-          <span style={{ fontSize: 12, fontWeight: 700, color: "#143d31" }}>See all press →</span>
-        </div>
-      </Link>
-
-      <HomeLatestNews items={latestNews} />
+      <HomePress items={latestNews} outletNames={pressNames} />
+      <HomeAppearances heading={appearancesHeading} appearances={appearances} events={upcomingEvents} />
+      {books ? <HomeBooks copy={books} /> : null}
 
       <HomeBelowFold
         faqs={faqs}

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
-import { getCachedArticles, getCachedFaqs, getCachedHome, getCachedPageCopy, getCachedPricing, getCachedServices, getCachedSettings, getCachedTestimonials } from "@/lib/cms/content";
+import { getCachedArticles, getCachedEvents, getCachedFaqs, getCachedHome, getCachedPageCopy, getCachedPricing, getCachedServices, getCachedSettings, getCachedTestimonials } from "@/lib/cms/content";
 import { newestMediaItems } from "@/lib/home-latest-news";
+import { appearancesHeading, recentAppearances, upcomingHomeEvents } from "@/lib/home-appearances";
+import { homeBooks2027 } from "@/lib/home-books";
 import { presentHeroHeading } from "@/lib/public-copy";
 import { mapServicesForHome } from "@/lib/cms/map-services";
 import { HOME_SERVICES } from "@/lib/site-data";
@@ -25,14 +27,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [faqs, testimonials, sections, pageCopy, services, pricing, articles] = await Promise.all([
+  const [faqs, testimonials, sections, pageCopy, services, pricing, articles, events] = await Promise.all([
     getCachedFaqs(),
     getCachedTestimonials(),
     getCachedHome(),
     getCachedPageCopy(),
     getCachedServices(),
     getCachedPricing(),
-    getCachedArticles()
+    getCachedArticles(),
+    getCachedEvents()
   ]);
   const heroSection = sections.find((s) => s.blockType === "hero" && s.enabled);
   const statsSection = sections.find((s) => s.blockType === "stats" && s.enabled);
@@ -63,8 +66,8 @@ export default async function HomePage() {
           ctaLabel: heroPayload.ctaLabel || "Book Consultation",
           ctaHref: heroPayload.ctaHref || "/book",
           rating: heroPayload.rating || "4.9 · 1,200+ verified reviews",
-          imageUrl: heroPayload.imageUrl || "/images/zip/marites-1.webp",
-          imageAlt: heroPayload.imageAlt || "Marites Allen, Feng Shui Master"
+          imageUrl: "/images/presscon/2026/01_2026-10-12_SPACES.webp",
+          imageAlt: "Marites Allen at the 12 October 2026 press conference, SPACES, World Plaza, BGC"
         }}
         stats={(statsSection?.payload.items as Array<{ value: string; label: string }>) || undefined}
         closing={
@@ -79,7 +82,11 @@ export default async function HomePage() {
         }
         extras={pageCopy.home}
         showServices={Boolean(servicesSection)}
-        latestNews={newestMediaItems(articles, 12)}
+        latestNews={newestMediaItems(articles, 6)}
+        appearances={recentAppearances(articles)}
+        upcomingEvents={upcomingHomeEvents(events)}
+        appearancesHeading={appearancesHeading()}
+        books={homeBooks2027()}
       />
     </>
   );
