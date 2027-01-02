@@ -38,7 +38,9 @@ const nextConfig = {
       { source: "/presss/meet-feng-shui-master-ms-marites-allen-bandila", destination: "/media", permanent: true },
       { source: "/presss/meet-feng-shui-master-ms-marites-allen-bandila/", destination: "/media", permanent: true },
       { source: "/presss/the-year-of-the-rat-good-and-bad-2", destination: "/media", permanent: true },
-      { source: "/presss/the-year-of-the-rat-good-and-bad-2/", destination: "/media", permanent: true }
+      { source: "/presss/the-year-of-the-rat-good-and-bad-2/", destination: "/media", permanent: true },
+      { source: "/presss/have-you-got-your-own-dzi", destination: "/media", permanent: true },
+      { source: "/presss/have-you-got-your-own-dzi/", destination: "/media", permanent: true }
     ];
   },
   async headers() {

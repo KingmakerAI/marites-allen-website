@@ -99,7 +99,7 @@ export const getCachedHome = unstable_cache(
 
 export const getCachedPageCopy = unstable_cache(
   async () => rewritePublicValue(await withSeed(() => getPageCopy())),
-  ["cms-page-copy-v2"],
+  ["cms-page-copy-v3"],
   { revalidate: 3600, tags: [CMS_TAGS.pageCopy] }
 );
 

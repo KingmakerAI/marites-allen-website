@@ -6,6 +6,7 @@ describe("legacy media links", () => {
     const sources = LEGACY_PATH_REDIRECTS.map((row) => row.source);
     expect(sources).toContain("/marites-allen-show/");
     expect(sources.filter((source) => source.startsWith("/presss/")).length).toBeGreaterThanOrEqual(5);
+    expect(repairPublicMediaUrl("https://maritesallen.com/presss/have-you-got-your-own-dzi/")).toBe("/media");
     expect(repairPublicMediaUrl("https://maritesallen.com/marites-allen-show/", "marites-allen-live-2026-1")).toBe(
       "/articles/marites-allen-live-2026-1"
     );

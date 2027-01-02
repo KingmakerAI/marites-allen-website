@@ -41,6 +41,14 @@ export const LEGACY_PATH_REDIRECTS: { source: string; destination: string }[] = 
   {
     source: "/presss/the-year-of-the-rat-good-and-bad-2/",
     destination: "/media"
+  },
+  {
+    source: "/presss/have-you-got-your-own-dzi",
+    destination: "/media"
+  },
+  {
+    source: "/presss/have-you-got-your-own-dzi/",
+    destination: "/media"
   }
 ];
 

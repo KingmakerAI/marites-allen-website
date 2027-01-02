@@ -26,7 +26,11 @@ const PHRASE_REPLACEMENTS: Array<[RegExp, string]> = [
   [/protect your energy/gi, "steady your energy"],
   [/your lucky months, colors and directions/gi, "your favourable months, colours and directions"],
   [/Limited 2027 Feng Shui guides and lucky charms will be available\./gi, "Limited 2027 Feng Shui guides and charms will be available."],
-  [/Your luck in 2027, Year of the Fire Sheep/gi, "Your 2027 outlook, Year of the Fire Sheep"]
+  [/Your luck in 2027, Year of the Fire Sheep/gi, "Your 2027 outlook, Year of the Fire Sheep"],
+  [/^Protection$/g, "Safekeeping"],
+  [/Shields, rhino and elephant charms to deflect harm\./gi, "Shields, rhino and elephant charms for daily wear."],
+  [/Wu Lou, Medicine Buddha and metal cures\./gi, "Wu Lou, Medicine Buddha and metal pieces."],
+  [/Each collection targets a specific area of luck, chosen to match your chart and the year's energies\./gi, "Each collection is chosen for a specific area of life, to match your chart and the year ahead."]
 ];
 
 /** Site-authored wording only. Quoted press headlines are left unchanged by callers. */
