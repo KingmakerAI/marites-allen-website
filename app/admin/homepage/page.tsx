@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/cms/auth";
 import { listFaqs, listHomeSections, listTestimonials } from "@/lib/cms/repo";
 import { saveHomepageAllAction } from "../actions";
 import { Flash, ShopHead } from "../ui";
+import { HERO_PORTRAIT, safePortraitUrl } from "@/lib/portraits";
 
 const TOC = [
   ["hero", "Top"],
@@ -99,7 +100,7 @@ export default async function HomepageEditor({
               </label>
               <label>
                 Photo URL
-                <input name="imageUrl" defaultValue={heroPayload.imageUrl || "/images/zip/marites-1.webp"} />
+                <input name="imageUrl" defaultValue={safePortraitUrl(heroPayload.imageUrl, HERO_PORTRAIT.src)} />
               </label>
             </div>
             <label>

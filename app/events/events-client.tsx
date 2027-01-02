@@ -18,6 +18,7 @@ export type ArchiveEventCard = {
   whenLabel: string;
   whereLabel?: string;
   href?: string;
+  photosHref?: string;
   placeholder?: boolean;
 };
 
@@ -275,11 +276,18 @@ export default function EventsPage({
                   {event.whereLabel ? (
                     <p style={{ margin: "0 0 14px", color: "#c7ddd2", fontSize: 15 }}>{event.whereLabel}</p>
                   ) : null}
-                  {event.href ? (
-                    <a href={event.href} target="_blank" rel="noopener noreferrer" style={{ color: "#e6c680", fontWeight: 700 }}>
-                      Source
-                    </a>
-                  ) : null}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
+                    {event.href ? (
+                      <a href={event.href} target="_blank" rel="noopener noreferrer" style={{ color: "#e6c680", fontWeight: 700 }}>
+                        Source
+                      </a>
+                    ) : null}
+                    {event.photosHref ? (
+                      <a href={event.photosHref} style={{ color: "#e6c680", fontWeight: 700, minHeight: 44, display: "inline-flex", alignItems: "center" }}>
+                        Press Conferences
+                      </a>
+                    ) : null}
+                  </div>
                 </article>
               )
             )}

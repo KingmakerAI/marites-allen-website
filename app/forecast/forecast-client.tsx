@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { cms } from "@/lib/cms/cms-attr";
 import type { ForecastCopy } from "@/lib/cms/page-copy-types";
+import { HERO_PORTRAIT } from "@/lib/portraits";
 
 const BOOK_PRODUCTS = [
   {
@@ -122,11 +123,11 @@ export function ForecastClient({ copy, initialYear }: { copy: ForecastCopy; init
           <div style={{ flex: "0 1 300px", minWidth: 210, alignSelf: "flex-end" }}>
             <div style={{ position: "relative", width: "100%", aspectRatio: "3/4" }}>
               <Image
-                src="/images/zip/marites-1.webp"
-                alt="Marites Allen"
+                src={HERO_PORTRAIT.src}
+                alt={HERO_PORTRAIT.alt}
                 fill
                 sizes="300px"
-                style={{ objectFit: "cover", objectPosition: "50% 15%" }}
+                style={{ objectFit: "cover", objectPosition: "50% 12%" }}
               />
             </div>
           </div>

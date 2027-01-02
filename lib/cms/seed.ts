@@ -18,6 +18,7 @@ import { allowEphemeralWrites, endEphemeralWrites, mutateStore, mutateStoreIfCha
 import { ensureOwnerAccounts } from "./auth";
 import type { Article, CmsEvent, CmsPage, SiteSettings } from "./types";
 import { znews2027Articles, znewsSheepImage } from "./znews-2027";
+import { ABOUT_PORTRAIT, HERO_PORTRAIT, MEET_PORTRAIT, isBannedPortrait } from "../portraits";
 
 const PRESS: Array<Pick<Article, "outlet" | "excerpt" | "ctaLabel" | "externalUrl" | "year" | "month">> = [
   { year: 2026, month: 2, outlet: "Manila Times", excerpt: "Destara AI: a long-planned Destiny App bridging ancient wisdom and modern technology.", ctaLabel: "Read article", externalUrl: "https://www.manilatimes.net" },
@@ -117,8 +118,8 @@ const LIVE_HOME_SECTIONS = [
       ctaLabel: "Book Consultation",
       ctaHref: "/book",
       rating: "4.9 · 1,200+ verified reviews",
-      imageUrl: "/images/zip/marites-1.webp",
-      imageAlt: "Marites Allen, Feng Shui Master"
+      imageUrl: "/images/presscon/2026/01_2026-10-12_SPACES.webp",
+      imageAlt: "Marites Allen stands in a red lace dress with her hands on her hips and a composed expression."
     }
   },
   {
@@ -198,7 +199,13 @@ async function ensureLiveDefaults() {
     }
     for (const section of store.homeSections) {
       const payload = section.payload as Record<string, unknown> | undefined;
-      if (!payload || typeof payload.ctaLabel !== "string") continue;
+      if (!payload) continue;
+      if (typeof payload.imageUrl === "string" && isBannedPortrait(payload.imageUrl)) {
+        payload.imageUrl = HERO_PORTRAIT.src;
+        if (!payload.imageAlt) payload.imageAlt = HERO_PORTRAIT.alt;
+        changed = true;
+      }
+      if (typeof payload.ctaLabel !== "string") continue;
       if (COMING_SOON_LABELS.has(payload.ctaLabel)) {
         payload.ctaLabel = "Book Consultation";
         if (!payload.ctaHref) payload.ctaHref = "/book";
@@ -223,6 +230,31 @@ async function ensureLiveDefaults() {
         changed = true;
       }
     }
+    const rewriteBannedCopy = (copy: typeof store.pageCopy | typeof store.pageCopyDraft) => {
+      if (!copy) return false;
+      let rewritten = false;
+      if (copy.about?.imageUrl && isBannedPortrait(copy.about.imageUrl)) {
+        copy.about.imageUrl = ABOUT_PORTRAIT.src;
+        copy.about.imageAlt = ABOUT_PORTRAIT.alt;
+        rewritten = true;
+      }
+      if (copy.home?.aboutImageUrl && isBannedPortrait(copy.home.aboutImageUrl)) {
+        copy.home.aboutImageUrl = MEET_PORTRAIT.src;
+        rewritten = true;
+      }
+      return rewritten;
+    };
+    if (rewriteBannedCopy(store.pageCopy)) changed = true;
+    if (rewriteBannedCopy(store.pageCopyDraft)) changed = true;
+    if (store.articles) {
+      for (const article of store.articles) {
+        if (article.imageUrl && isBannedPortrait(article.imageUrl)) {
+          article.imageUrl = HERO_PORTRAIT.src;
+          changed = true;
+        }
+      }
+    }
+
     if (!store.pageCopy) {
       store.pageCopy = mergePageCopy(null);
       changed = true;

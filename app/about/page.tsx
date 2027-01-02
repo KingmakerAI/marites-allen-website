@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { cms } from "@/lib/cms/cms-attr";
 import { getCachedPageCopy } from "@/lib/cms/content";
+import { ABOUT_PORTRAIT, safePortraitUrl } from "@/lib/portraits";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -226,11 +227,11 @@ export default async function AboutPage() {
             </div>
             <div style={{ aspectRatio: "4/5", overflow: "hidden", position: "relative" }}>
               <Image
-                src={about.imageUrl}
-                alt={about.imageAlt}
+                src={safePortraitUrl(about.imageUrl, ABOUT_PORTRAIT.src)}
+                alt={about.imageAlt || ABOUT_PORTRAIT.alt}
                 fill
                 sizes="320px"
-                style={{ objectFit: "cover", objectPosition: "50% 15%" }}
+                style={{ objectFit: "cover", objectPosition: "50% 12%" }}
               />
             </div>
             <div style={{ padding: 14 }}>

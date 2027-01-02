@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { HOME_SERVICES } from "@/lib/site-data";
 import type { HomeExtrasCopy } from "@/lib/cms/page-copy-types";
 import { cms } from "@/lib/cms/cms-attr";
+import { HERO_PORTRAIT, safePortraitUrl } from "@/lib/portraits";
 
 const HomeBelowFold = dynamic(() => import("./home-below-fold"), {
   loading: () => <div style={{ minHeight: 480 }} aria-hidden />
@@ -177,12 +178,12 @@ export default function HomePage({
               }}
             >
               <Image
-                src={hero?.imageUrl || "/images/zip/marites-1.webp"}
-                alt={hero?.imageAlt || "Marites Allen, Feng Shui Master"}
+                src={safePortraitUrl(hero?.imageUrl, HERO_PORTRAIT.src)}
+                alt={hero?.imageAlt || HERO_PORTRAIT.alt}
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 420px"
-                style={{ objectFit: "cover", objectPosition: "50% 16%" }}
+                style={{ objectFit: "cover", objectPosition: "50% 12%" }}
               />
             </div>
             <div

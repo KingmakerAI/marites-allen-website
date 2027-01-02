@@ -24,7 +24,7 @@ export type MissingMediaRow = {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Site portrait used when a publisher image is missing or fails to load. */
-export const MEDIA_FALLBACK_IMAGE = "/images/zip/marites-1.webp";
+export const MEDIA_FALLBACK_IMAGE = "/images/presscon/2026/01_2026-10-12_SPACES.webp";
 
 const BLOCKED_IMAGE = /localhost|127\.0\.0\.1|pikiran-rakyat\.com\/crop\/0x0:0x0/i;
 

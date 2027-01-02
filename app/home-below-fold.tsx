@@ -13,6 +13,7 @@ import {
 } from "@/lib/site-data";
 import type { HomeExtrasCopy } from "@/lib/cms/page-copy-types";
 import { cms } from "@/lib/cms/cms-attr";
+import { MEET_PORTRAIT, safePortraitUrl } from "@/lib/portraits";
 
 type HomeFaq = { q: string; a: string };
 type HomeQuote = { name: string; role: string; text: string; initial: string };
@@ -53,7 +54,7 @@ export default function HomeBelowFold({
   const destaraBenefits = extras?.destaraBenefits?.length ? extras.destaraBenefits : DESTARA_BENEFITS;
   const friggaBrowse = extras?.friggaBrowse?.length ? extras.friggaBrowse : FRIGGA_BROWSE;
   const friggaRegions = extras?.friggaRegions?.length ? extras.friggaRegions : FRIGGA_REGIONS;
-  const aboutImageUrl = extras?.aboutImageUrl || "/images/zip/marites-2.webp";
+  const aboutImageUrl = safePortraitUrl(extras?.aboutImageUrl, MEET_PORTRAIT.src);
   const destaraBadge1 = extras?.destaraBadge1 || "New";
   const destaraBadge2 = extras?.destaraBadge2 || "Beta testing now";
   const destaraHeading = extras?.destaraHeading || "The future of Feng Shui, in your pocket";
@@ -119,7 +120,7 @@ export default function HomeBelowFold({
                 position: "relative"
               }}
             >
-              <Image src={aboutImageUrl} alt="Marites Allen" fill sizes="(max-width: 900px) 100vw, 420px" style={{ objectFit: "cover", objectPosition: "50% 15%" }} />
+              <Image src={aboutImageUrl} alt={MEET_PORTRAIT.alt} fill sizes="(max-width: 900px) 100vw, 420px" style={{ objectFit: "cover", objectPosition: "50% 12%" }} />
             </div>
           </div>
           <div style={{ flex: "1 1 340px", minWidth: 280 }}>
