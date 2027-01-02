@@ -292,7 +292,7 @@ export function ConsultationEnquiryForm({
             </div>
 
             <div style={labelStyle}>
-              <label htmlFor="country">Country / Region</label>
+              <label htmlFor="country">Which country are you booking from?</label>
               <CountrySelect
                 id="country"
                 value={regionCountryCode}

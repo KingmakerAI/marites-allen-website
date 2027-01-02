@@ -53,7 +53,7 @@ describe("cebu nustar december 2026 events", () => {
     const client = CODE_EVENT_PRESENTATION[CEBU_CLIENT_EVENT.id];
     const media = CODE_EVENT_PRESENTATION[CEBU_MEDIA_EVENT.id];
     expect(CEBU_CLIENT_EVENT.title).toBe("Cebu, see you soon! Meet Marites Allen at The Mall at NUSTAR");
-    expect(CEBU_CLIENT_EVENT.tagline).toBe("Your luck in 2027, Year of the Fire Sheep");
+    expect(CEBU_CLIENT_EVENT.tagline).toBe("Your 2027 outlook, Year of the Fire Sheep");
     expect(client.imageAlt).toBe(
       "Invitation to meet Marites Allen at Handurawan, The Mall at NUSTAR, Cebu, on 10 and 11 December 2026."
     );
@@ -75,7 +75,7 @@ describe("cebu nustar december 2026 events", () => {
         heading: "Private 2027 Destiny Readings",
         items: ["10 December: 8:00 to 10:00 PM", "11 December: 10:00 AM to 1:00 PM"]
       },
-      { type: "p", text: "Limited 2027 Feng Shui guides and lucky charms will be available." },
+      { type: "p", text: "Limited 2027 Feng Shui guides and charms will be available." },
       {
         type: "list",
         heading: "Pre-register by text",
@@ -132,7 +132,9 @@ describe("cebu events in the CMS read path", () => {
     await saveEvent(stub("later-live", 10));
     const ids = (await listEvents(true)).map((event) => event.id);
     expect(ids).toEqual([
+      "cny-2027-extravaganza",
       FIRE_SHEEP_VIP_EVENT.id,
+      "cny-2027-countdown",
       "early-live",
       "mid-live",
       "later-live",

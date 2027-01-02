@@ -104,6 +104,7 @@ const FALLBACK_VIDEOS: CopyVideo[] = [
 export default function EventsPage({
   featuredEvents,
   archiveEvents = [],
+  pastEvents = [],
   kicker,
   title,
   intro,
@@ -114,6 +115,7 @@ export default function EventsPage({
 }: {
   featuredEvents: FeaturedEvent[];
   archiveEvents?: ArchiveEventCard[];
+  pastEvents?: ArchiveEventCard[];
   kicker?: string;
   title?: string;
   intro?: string;
@@ -442,6 +444,37 @@ export default function EventsPage({
         </div>
       </section>
 
+      {pastEvents.length > 0 ? (
+        <section style={{ maxWidth: 1180, margin: "0 auto", padding: "clamp(28px,3.6vw,42px) clamp(18px,4vw,40px)" }}>
+          <h2 className="font-display" style={{ fontWeight: 700, fontSize: "clamp(24px,3.4vw,32px)", color: "#143d31", margin: "0 0 18px" }}>
+            Past events
+          </h2>
+          <div style={{ display: "grid", gap: 14 }}>
+            {pastEvents.map((event) => (
+              <article
+                key={event.id}
+                style={{
+                  background: "#fffdf8",
+                  border: "1px solid rgba(20,61,49,0.1)",
+                  borderRadius: 16,
+                  padding: "18px 20px"
+                }}
+              >
+                <p className="eyebrow" style={{ fontSize: 11, margin: "0 0 6px" }}>
+                  {event.whenLabel}
+                </p>
+                <h3 className="font-display" style={{ margin: "0 0 6px", fontSize: 20, color: "#143d31" }}>
+                  {event.title}
+                </h3>
+                {event.whereLabel ? (
+                  <p style={{ margin: 0, fontSize: 15, color: "#5f6b60" }}>{event.whereLabel}</p>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {featuredEvents.length === 0 ? (
       <section style={{ maxWidth: 1180, margin: "0 auto", padding: "clamp(28px,3.6vw,42px) clamp(18px,4vw,40px)" }}>
         <div
@@ -487,11 +520,10 @@ export default function EventsPage({
               className="font-display"
               style={{ fontWeight: 600, fontSize: 24, color: "#143d31", margin: "12px 0 8px" }}
             >
-              Chinese New Year Countdown &amp; Welcoming Ritual
+              Chinese New Year Countdown and Welcoming Ritual
             </h2>
             <p style={{ fontSize: 15, lineHeight: 1.65, color: "#5f6b60", margin: 0 }}>
-              Held annually at Manila House Private Club in BGC, Taguig, this signature event brings together members
-              and guests to welcome the new zodiac year with Marites Allen&apos;s forecast and ritual.
+              5 February 2027 at Manila House Private Members Club, Bonifacio Global City. Time: details to follow.
             </p>
           </div>
         </div>

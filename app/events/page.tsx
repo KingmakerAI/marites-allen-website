@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getCachedEvents, getCachedPageCopy } from "@/lib/cms/content";
 import { parseTalkLines, parseVideoLines } from "@/lib/cms/copy-lines";
 import { CODE_EVENT_PRESENTATION } from "@/lib/events/cebu-nustar-2026";
+import { cebuPressconPastEvent } from "@/lib/events/public-2027-events";
 import { FIRE_SHEEP_VIP_EVENT, FIRE_SHEEP_VIP_MEDIA } from "@/lib/events/fire-sheep-vip";
 import { eventsIntro, forecastYear, formatArchiveDate, pressConferences } from "@/lib/forecast-archive";
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
@@ -28,6 +29,24 @@ export default async function EventsPage() {
   const [events, pageCopy] = await Promise.all([getCachedEvents(), getCachedPageCopy()]);
   const copy = pageCopy.eventsPage;
   const upcoming = events.filter((event) => !eventEnded(event.endsAt, event.startsAt));
+  const today = new Date().toISOString().slice(0, 10);
+  const archiveCards = pressConferences().map((item) => {
+    const match = forecastYear(2027)?.events.find((event) => event.date === item.date);
+    return {
+      id: item.date,
+      date: item.date,
+      title: item.date === "2026-11-27" ? "27 November 2026 Press conference" : item.title,
+      whenLabel: formatArchiveDate(item.date),
+      whereLabel: item.venue || undefined,
+      href: match?.source || undefined,
+      placeholder: item.status === "placeholder"
+    };
+  });
+  const upcomingArchive = archiveCards.filter((item) => item.date >= today);
+  const pastEvents = [
+    ...archiveCards.filter((item) => item.date < today),
+    cebuPressconPastEvent()
+  ];
   // Past events stay in the CMS but are not listed on the public page.
   const featuredEvents = upcoming.map((event) => {
     const portrait = event.id === FIRE_SHEEP_VIP_EVENT.id;
@@ -91,17 +110,8 @@ export default async function EventsPage() {
         kicker={copy.kicker}
         title={copy.title}
         intro={eventsIntro(copy.intro)}
-        archiveEvents={pressConferences().map((item) => {
-          const match = forecastYear(2027)?.events.find((event) => event.date === item.date);
-          return {
-            id: item.date,
-            title: item.date === "2026-11-27" ? "27 November 2026 Press conference" : item.title,
-            whenLabel: formatArchiveDate(item.date),
-            whereLabel: item.venue || undefined,
-            href: match?.source || undefined,
-            placeholder: item.status === "placeholder"
-          };
-        })}
+        archiveEvents={upcomingArchive}
+        pastEvents={pastEvents}
         speakingHeading={copy.speakingHeading}
         speaking={parseTalkLines(copy.speakingLines)}
         videosHeading={copy.videosHeading}

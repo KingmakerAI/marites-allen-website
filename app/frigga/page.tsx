@@ -200,7 +200,14 @@ export default async function FriggaPage() {
               style={{ fontSize: 14, fontWeight: 600, color: "#7d1b52" }}
               {...cms(`frigga.shops.${i}.label`)}
             >
-              {s.flag} {s.label}
+              {s.flag === "🇵🇭" || s.label.includes("com.ph")
+                ? "Philippines"
+                : s.flag === "🇬🇧" || s.label.includes("co.uk")
+                  ? "United Kingdom"
+                  : s.flag === "🇺🇸" || s.label.includes("usa")
+                    ? "United States"
+                    : s.label}{" "}
+              {s.url.replace(/^https:\/\//, "")}
             </a>
           ))}
         </div>

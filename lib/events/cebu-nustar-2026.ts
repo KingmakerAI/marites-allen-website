@@ -28,7 +28,7 @@ export const CEBU_CLIENT_EVENT: CmsEvent = {
   ctaHref: "",
   ctaLabel: "",
   imageUrl: "/events/cebu-client-invite-2026.jpg",
-  tagline: "Your luck in 2027, Year of the Fire Sheep",
+  tagline: "Your 2027 outlook, Year of the Fire Sheep",
   status: "published",
   sortOrder: 1
 };
@@ -80,7 +80,7 @@ export const CODE_EVENT_PRESENTATION: Record<string, CodeEventPresentation> = {
         heading: "Private 2027 Destiny Readings",
         items: ["10 December: 8:00 to 10:00 PM", "11 December: 10:00 AM to 1:00 PM"]
       },
-      { type: "p", text: "Limited 2027 Feng Shui guides and lucky charms will be available." },
+      { type: "p", text: "Limited 2027 Feng Shui guides and charms will be available." },
       {
         type: "list",
         heading: "Pre-register by text",

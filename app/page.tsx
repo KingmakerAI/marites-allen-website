@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
-import { getCachedFaqs, getCachedHome, getCachedPageCopy, getCachedPricing, getCachedServices, getCachedSettings, getCachedTestimonials } from "@/lib/cms/content";
+import { getCachedArticles, getCachedFaqs, getCachedHome, getCachedPageCopy, getCachedPricing, getCachedServices, getCachedSettings, getCachedTestimonials } from "@/lib/cms/content";
+import { newestMediaItems } from "@/lib/home-latest-news";
+import { presentHeroHeading } from "@/lib/public-copy";
 import { mapServicesForHome } from "@/lib/cms/map-services";
 import { HOME_SERVICES } from "@/lib/site-data";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
@@ -17,19 +19,20 @@ export async function generateMetadata(): Promise<Metadata> {
     ogTitle: settings.seoDefaults.title || `${SITE_NAME} | ${SITE_TAGLINE}`,
     ogDescription:
       settings.seoDefaults.description ||
-      "Transform your luck, home and destiny with authentic Feng Shui guidance from the Philippines' Feng Shui Queen.",
+      "Feng Shui guidance for your home, work and the year ahead, from the Philippines Feng Shui Queen.",
     image: settings.seoDefaults.ogImage || undefined
   });
 }
 
 export default async function HomePage() {
-  const [faqs, testimonials, sections, pageCopy, services, pricing] = await Promise.all([
+  const [faqs, testimonials, sections, pageCopy, services, pricing, articles] = await Promise.all([
     getCachedFaqs(),
     getCachedTestimonials(),
     getCachedHome(),
     getCachedPageCopy(),
     getCachedServices(),
-    getCachedPricing()
+    getCachedPricing(),
+    getCachedArticles()
   ]);
   const heroSection = sections.find((s) => s.blockType === "hero" && s.enabled);
   const statsSection = sections.find((s) => s.blockType === "stats" && s.enabled);
@@ -54,7 +57,7 @@ export default async function HomePage() {
         services={items}
         testimonials={testimonials}
         hero={{
-          heading: heroPayload.heading || "Transform your luck, home & destiny",
+          heading: presentHeroHeading(heroPayload.heading),
           subheading: heroPayload.subheading || "",
           highlight: heroPayload.highlight,
           ctaLabel: heroPayload.ctaLabel || "Book Consultation",
@@ -76,6 +79,7 @@ export default async function HomePage() {
         }
         extras={pageCopy.home}
         showServices={Boolean(servicesSection)}
+        latestNews={newestMediaItems(articles, 6)}
       />
     </>
   );

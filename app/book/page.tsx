@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { FALLBACK_CONSULTATION_OPTIONS } from "@/lib/countries";
 import { MESSENGER_URL } from "@/lib/privacy";
-import { getCachedPageCopy, getCachedServices, getCachedSettings } from "@/lib/cms/content";
+import { getCachedPageCopy, getCachedPricing, getCachedServices, getCachedSettings } from "@/lib/cms/content";
+import { bookingFeeLines, DESTINY_READING_HOURS } from "@/lib/booking-fees";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,11 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BookPage() {
-  const [settings, services, pageCopy] = await Promise.all([
+  const [settings, services, pageCopy, pricing] = await Promise.all([
     getCachedSettings(),
     getCachedServices(),
-    getCachedPageCopy()
+    getCachedPageCopy(),
+    getCachedPricing()
   ]);
+  const feeLines = bookingFeeLines(pricing);
   const book = pageCopy.book;
   const whatsapp = settings.contact.whatsapp || "639209509390";
 
@@ -59,6 +62,8 @@ export default async function BookPage() {
           whatsappLabel={book.whatsappLabel}
           messengerLabel="Facebook Messenger →"
           submitHint={book.submitHint}
+          feeLines={feeLines}
+          readingHours={DESTINY_READING_HOURS}
         />
       </section>
 

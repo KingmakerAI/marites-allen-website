@@ -508,7 +508,7 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
     pressBadge: "Forbes · Tatler · ANC",
     pressNames: ["Forbes", "Tatler", "Manila Bulletin", "Manila Times", "ANC"],
     destaraBadge1: "New",
-    destaraBadge2: "Beta testing now",
+    destaraBadge2: "Live on destara.app and Google Play. App Store coming soon.",
     destaraHeading: "The future of Feng Shui, in your pocket",
     destaraBody:
       "Destara is an AI Destiny Guide trained on 30 years of Marites Allen's Feng Shui expertise. It's free to use, with no email and no sign-up. Just open it and ask.",
