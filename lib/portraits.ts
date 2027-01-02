@@ -10,9 +10,13 @@ export const MEET_PORTRAIT = {
 } as const;
 
 export const ABOUT_PORTRAIT = {
-  src: "/images/presscon/2026/30_2026-11-27_ManilaHouse.webp",
-  alt: "Closer portrait of Marites Allen at the gold Christmas tree, arms down, smiling."
+  src: "/images/presscon/2026/16_2026-11-27_ManilaHouse.webp",
+  alt: "Marites Allen smiles while speaking into a microphone in front of The 60-Year Return screen.",
+  objectPosition: "28% 18%"
 } as const;
+
+/** Previous About portrait, replaced after review. */
+export const RETIRED_ABOUT_PORTRAIT = "/images/presscon/2026/30_2026-11-27_ManilaHouse.webp";
 
 const BANNED_PORTRAIT = /\/images\/zip\/marites-[12]\.webp(?:$|[?#])/i;
 
@@ -24,5 +28,12 @@ export function isBannedPortrait(url?: string | null) {
 export function safePortraitUrl(url: string | undefined | null, fallback: string) {
   const value = (url || "").trim();
   if (!value || isBannedPortrait(value)) return fallback;
+  return value;
+}
+
+/** About uses the press-conference portrait, including when CMS still stores the earlier choice. */
+export function safeAboutPortraitUrl(url: string | undefined | null) {
+  const value = safePortraitUrl(url, ABOUT_PORTRAIT.src);
+  if (value === RETIRED_ABOUT_PORTRAIT || value.endsWith(RETIRED_ABOUT_PORTRAIT)) return ABOUT_PORTRAIT.src;
   return value;
 }

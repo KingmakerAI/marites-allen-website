@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { cms } from "@/lib/cms/cms-attr";
 import { getCachedPageCopy } from "@/lib/cms/content";
-import { ABOUT_PORTRAIT, safePortraitUrl } from "@/lib/portraits";
+import { ABOUT_PORTRAIT, safeAboutPortraitUrl } from "@/lib/portraits";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const copy = await getCachedPageCopy();
   const about = copy.about;
+  const aboutImage = safeAboutPortraitUrl(about.imageUrl);
+  const aboutAlt = aboutImage === ABOUT_PORTRAIT.src ? ABOUT_PORTRAIT.alt : about.imageAlt || ABOUT_PORTRAIT.alt;
 
   return (
     <div className="page-shell page-enter">
@@ -227,11 +229,11 @@ export default async function AboutPage() {
             </div>
             <div style={{ aspectRatio: "4/5", overflow: "hidden", position: "relative" }}>
               <Image
-                src={safePortraitUrl(about.imageUrl, ABOUT_PORTRAIT.src)}
-                alt={about.imageAlt || ABOUT_PORTRAIT.alt}
+                src={aboutImage}
+                alt={aboutAlt}
                 fill
-                sizes="320px"
-                style={{ objectFit: "cover", objectPosition: "50% 12%" }}
+                sizes="(max-width: 700px) 100vw, 320px"
+                style={{ objectFit: "cover", objectPosition: ABOUT_PORTRAIT.objectPosition }}
               />
             </div>
             <div style={{ padding: 14 }}>

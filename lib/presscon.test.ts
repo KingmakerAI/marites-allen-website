@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { pressconGroups, pressconPhotos } from "./presscon";
-import { ABOUT_PORTRAIT, HERO_PORTRAIT, MEET_PORTRAIT, isBannedPortrait, safePortraitUrl } from "./portraits";
+import {
+  ABOUT_PORTRAIT,
+  HERO_PORTRAIT,
+  MEET_PORTRAIT,
+  RETIRED_ABOUT_PORTRAIT,
+  isBannedPortrait,
+  safeAboutPortraitUrl,
+  safePortraitUrl
+} from "./portraits";
 
 describe("press conference photos", () => {
   it("groups the 60 photos by date, newest first", () => {
@@ -27,5 +35,7 @@ describe("retired studio portraits", () => {
     expect(safePortraitUrl("/images/presscon/2026/01_2026-10-12_SPACES.webp", HERO_PORTRAIT.src)).toBe(
       HERO_PORTRAIT.src
     );
+    expect(safeAboutPortraitUrl(RETIRED_ABOUT_PORTRAIT)).toBe(ABOUT_PORTRAIT.src);
+    expect(ABOUT_PORTRAIT.src).toBe("/images/presscon/2026/16_2026-11-27_ManilaHouse.webp");
   });
 });

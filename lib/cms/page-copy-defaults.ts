@@ -1,5 +1,5 @@
 import type { PageCopy } from "./page-copy-types";
-import { ABOUT_PORTRAIT, MEET_PORTRAIT, safePortraitUrl } from "../portraits";
+import { ABOUT_PORTRAIT, MEET_PORTRAIT, safeAboutPortraitUrl, safePortraitUrl } from "../portraits";
 
 export function mergePageCopy(raw?: Partial<PageCopy> | null): PageCopy {
   const d = DEFAULT_PAGE_COPY;
@@ -47,7 +47,14 @@ export function mergePageCopy(raw?: Partial<PageCopy> | null): PageCopy {
       videos: raw.mediaPage?.videos || d.mediaPage.videos
     }
   };
-  merged.about.imageUrl = safePortraitUrl(merged.about.imageUrl, ABOUT_PORTRAIT.src);
+  const aboutImage = merged.about.imageUrl;
+  merged.about.imageUrl = safeAboutPortraitUrl(aboutImage);
+  if (
+    merged.about.imageUrl === ABOUT_PORTRAIT.src &&
+    (aboutImage !== ABOUT_PORTRAIT.src || /christmas tree/i.test(merged.about.imageAlt || ""))
+  ) {
+    merged.about.imageAlt = ABOUT_PORTRAIT.alt;
+  }
   merged.home.aboutImageUrl = safePortraitUrl(merged.home.aboutImageUrl, MEET_PORTRAIT.src);
   return merged;
 }
@@ -109,8 +116,8 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
       { label: "Notable work", value: "Chinese Astrology: Decode the Zodiac" },
       { label: "App", value: "Destara (2026)" }
     ],
-    imageUrl: "/images/presscon/2026/30_2026-11-27_ManilaHouse.webp",
-    imageAlt: "Closer portrait of Marites Allen at the gold Christmas tree, arms down, smiling.",
+    imageUrl: "/images/presscon/2026/16_2026-11-27_ManilaHouse.webp",
+    imageAlt: "Marites Allen smiles while speaking into a microphone in front of The 60-Year Return screen.",
     ctaTitle: "Work with Marites Allen",
     ctaBody: "Book a personal, home/office, or business consultation directly online.",
     ctaLabel: "Book Consultation",
