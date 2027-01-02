@@ -188,8 +188,8 @@ export const SOCIAL_LINKS = [
   {
     id: "youtube",
     label: "YouTube",
-    handle: "@MaritesAllen",
-    href: "https://www.youtube.com/@MaritesAllen"
+    handle: "@maritesallen5966",
+    href: "https://www.youtube.com/@maritesallen5966"
   },
   {
     id: "tiktok",
@@ -201,7 +201,7 @@ export const SOCIAL_LINKS = [
     id: "linkedin",
     label: "LinkedIn",
     handle: "Marites Allen",
-    href: "https://www.linkedin.com/in/MaritesAllen"
+    href: "https://www.linkedin.com/in/marites-allen-1b8a731b"
   },
   {
     id: "x",

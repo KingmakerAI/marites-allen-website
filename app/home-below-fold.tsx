@@ -13,6 +13,7 @@ import {
 } from "@/lib/site-data";
 import type { HomeExtrasCopy } from "@/lib/cms/page-copy-types";
 import { cms } from "@/lib/cms/cms-attr";
+import { SocialIcons } from "@/components/social-icons";
 
 type HomeFaq = { q: string; a: string };
 type HomeQuote = { name: string; role: string; text: string; initial: string };
@@ -96,89 +97,6 @@ export default function HomeBelowFold({
 
   return (
     <>
-      <section id="about" style={{ background: "#efe8d8" }}>
-        <div
-          style={{
-            maxWidth: 1180,
-            margin: "0 auto",
-            padding: "clamp(48px,7vw,72px) clamp(18px,4vw,40px)",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "clamp(28px,5vw,50px)",
-            alignItems: "center"
-          }}
-        >
-          <div style={{ flex: "0 1 260px", minWidth: 220 }}>
-            <div
-              style={{
-                borderRadius: 20,
-                overflow: "hidden",
-                boxShadow: "0 24px 50px -24px rgba(20,60,45,0.5)",
-                aspectRatio: "4/5",
-                maxWidth: 280,
-                position: "relative"
-              }}
-            >
-              <Image src={aboutImageUrl} alt="Marites Allen" fill sizes="(max-width: 900px) 100vw, 420px" style={{ objectFit: "cover", objectPosition: "50% 15%" }} />
-            </div>
-          </div>
-          <div style={{ flex: "1 1 340px", minWidth: 280 }}>
-            <div
-              style={{ fontSize: 12, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", color: "#4a4740" }}
-              {...cms("home.aboutKicker")}
-            >
-              {aboutKicker}
-            </div>
-            <h2
-              className="font-display"
-              style={{ fontWeight: 700, fontSize: "clamp(22px,2.8vw,30px)", color: "#143d31", margin: "10px 0 12px" }}
-              {...cms("home.aboutHeading")}
-            >
-              {aboutHeading}
-            </h2>
-            <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "#4d5850", margin: "0 0 18px" }} {...cms("home.aboutBody")}>
-              {aboutBody}
-            </p>
-            <Link
-              href="/about"
-              style={{
-                display: "inline-block",
-                background: "linear-gradient(160deg,#1a4d3e,#143d31)",
-                color: "#fff",
-                fontSize: 14,
-                fontWeight: 700,
-                padding: "12px 24px",
-                borderRadius: 10
-              }}
-              {...cms("home.aboutCta")}
-            >
-              {aboutCta}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section style={{ background: "#fffdf8", borderTop: "1px solid rgba(20,61,49,0.08)", borderBottom: "1px solid rgba(20,61,49,0.08)" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "28px clamp(18px,4vw,40px)", textAlign: "center" }}>
-          <div
-            style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#4a4740", marginBottom: 12 }}
-            {...cms("home.speakingLabel")}
-          >
-            {speakingLabel}
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "clamp(14px,3vw,28px)" }}>
-            {speakingClients.map((c, i) => (
-              <span key={c} className="font-display" style={{ fontSize: 16, color: "#5f6b60" }} {...cms(`home.speakingClients.${i}`)}>
-                {c}
-              </span>
-            ))}
-          </div>
-          <Link href="/projects" style={{ display: "inline-block", marginTop: 14, fontSize: 13, fontWeight: 700, color: "#143d31" }}>
-            See all projects &amp; collaborations →
-          </Link>
-        </div>
-      </section>
-
       <section id="destara" style={{ background: "linear-gradient(160deg,#0f3126,#06140f)", color: "#fff", position: "relative", overflow: "hidden" }}>
         <div
           style={{
@@ -631,6 +549,99 @@ export default function HomeBelowFold({
         ) : null}
       </section>
       ) : null}
+
+      <section id="follow" className="home-section home-section-ivory">
+        <div className="home-wrap" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+          <div>
+            <p className="home-kicker">Official accounts</p>
+            <h2 className="font-display home-section-title">Follow Marites Allen</h2>
+          </div>
+          <SocialIcons />
+        </div>
+      </section>
+
+      <section id="about" style={{ background: "#efe8d8" }}>
+        <div
+          style={{
+            maxWidth: 1180,
+            margin: "0 auto",
+            padding: "clamp(48px,7vw,72px) clamp(18px,4vw,40px)",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "clamp(28px,5vw,50px)",
+            alignItems: "center"
+          }}
+        >
+          <div style={{ flex: "0 1 260px", minWidth: 220 }}>
+            <div
+              style={{
+                borderRadius: 20,
+                overflow: "hidden",
+                boxShadow: "0 24px 50px -24px rgba(20,60,45,0.5)",
+                aspectRatio: "4/5",
+                maxWidth: 280,
+                position: "relative"
+              }}
+            >
+              <Image src={aboutImageUrl} alt="Marites Allen" fill sizes="(max-width: 900px) 100vw, 420px" style={{ objectFit: "cover", objectPosition: "50% 15%" }} />
+            </div>
+          </div>
+          <div style={{ flex: "1 1 340px", minWidth: 280 }}>
+            <div
+              style={{ fontSize: 12, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", color: "#4a4740" }}
+              {...cms("home.aboutKicker")}
+            >
+              {aboutKicker}
+            </div>
+            <h2
+              className="font-display"
+              style={{ fontWeight: 700, fontSize: "clamp(22px,2.8vw,30px)", color: "#143d31", margin: "10px 0 12px" }}
+              {...cms("home.aboutHeading")}
+            >
+              {aboutHeading}
+            </h2>
+            <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "#4d5850", margin: "0 0 18px" }} {...cms("home.aboutBody")}>
+              {aboutBody}
+            </p>
+            <Link
+              href="/about"
+              style={{
+                display: "inline-block",
+                background: "linear-gradient(160deg,#1a4d3e,#143d31)",
+                color: "#fff",
+                fontSize: 14,
+                fontWeight: 700,
+                padding: "12px 24px",
+                borderRadius: 10
+              }}
+              {...cms("home.aboutCta")}
+            >
+              {aboutCta}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ background: "#fffdf8", borderTop: "1px solid rgba(20,61,49,0.08)", borderBottom: "1px solid rgba(20,61,49,0.08)" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "28px clamp(18px,4vw,40px)", textAlign: "center" }}>
+          <div
+            style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#4a4740", marginBottom: 12 }}
+            {...cms("home.speakingLabel")}
+          >
+            {speakingLabel}
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "clamp(14px,3vw,28px)" }}>
+            {speakingClients.map((c, i) => (
+              <span key={c} className="font-display" style={{ fontSize: 16, color: "#5f6b60" }} {...cms(`home.speakingClients.${i}`)}>
+                {c}
+              </span>
+            ))}
+          </div>
+          <Link href="/projects" style={{ display: "inline-block", marginTop: 14, fontSize: 13, fontWeight: 700, color: "#143d31" }}>
+            See all projects &amp; collaborations →
+          </Link>
+        </div>
+      </section>
 
       {quoteSource.length > 0 ? (
       <section id="reviews" style={{ background: "#efe8d8" }}>

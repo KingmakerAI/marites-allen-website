@@ -4,6 +4,7 @@ import { ensureSeeded } from "./seed";
 import type { SiteSettings } from "./types";
 import { FAQ_DATA, FRIGGA_SOCIAL_LINKS, SOCIAL_LINKS } from "../site-data";
 import { rewritePublicValue } from "../public-copy";
+import { withOfficialSocial } from "../official-social";
 import { isReservedPageSlug } from "./reserved-slugs";
 
 async function withSeed<T>(fn: () => T | Promise<T>) {
@@ -31,8 +32,12 @@ const fallbackSettings = (): SiteSettings => ({
 });
 
 export const getCachedSettings = unstable_cache(
-  async () => withSeed(async () => (await getSettings()) || fallbackSettings()),
-  ["cms-settings"],
+  async () =>
+    withSeed(async () => {
+      const settings = (await getSettings()) || fallbackSettings();
+      return { ...settings, social: withOfficialSocial(settings.social) };
+    }),
+  ["cms-settings-v2"],
   { revalidate: 300, tags: [CMS_TAGS.settings] }
 );
 

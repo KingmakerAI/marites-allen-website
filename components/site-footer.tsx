@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { useCms } from "@/components/cms-provider";
-import { FRIGGA_SOCIAL_LINKS, SOCIAL_LINKS } from "@/lib/site-data";
+import { FRIGGA_SOCIAL_LINKS } from "@/lib/site-data";
+import { SocialIcons } from "@/components/social-icons";
 
 type Props = {
   variant?: "full" | "minimal";
@@ -42,7 +43,6 @@ const DEFAULT_EXPLORE = [
 
 export function SiteFooter({ variant = "full" }: Props) {
   const { settings, nav } = useCms();
-  const social = settings?.social?.length ? settings.social : SOCIAL_LINKS;
   const friggaSocial = settings?.friggaSocial?.length ? settings.friggaSocial : FRIGGA_SOCIAL_LINKS;
   const footerNav = nav.filter((n) => n.location === "footer" && n.enabled && n.href !== "/book");
   const explore = footerNav.length ? footerNav : DEFAULT_EXPLORE;
@@ -164,22 +164,7 @@ export function SiteFooter({ variant = "full" }: Props) {
 
         <div>
           <div style={headingStyle}>Follow Marites</div>
-          <div className="site-footer-links">
-            {social.map((s) => (
-              <a
-                key={s.id}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-footer-link"
-                style={linkStyle}
-                title={s.handle}
-              >
-                {s.label}
-                {s.handle.startsWith("@") ? <span style={handleStyle}>{s.handle}</span> : null}
-              </a>
-            ))}
-          </div>
+          <SocialIcons tone="light" />
 
           <div style={{ ...headingStyle, marginTop: 16, marginBottom: 8, fontSize: 10 }}>Frigga Charmed Life</div>
           <div className="site-footer-links">
