@@ -79,6 +79,7 @@ export default async function MediaPage({
       month: a.displayDate || (a.month ? monthName(a.month) : String(a.year)),
       outlet: a.author && a.author !== "Marites Allen" ? `${a.outlet} · ${a.author}` : a.outlet,
       quote: a.title || a.excerpt,
+      summary: a.id === "missing-media-dzrj-rekta-2027" ? a.excerpt : "",
       cta: isZnewsBilingualArticle(a) ? "Read the story" : a.ctaLabel,
       url: isZnewsBilingualArticle(a) ? `/articles/${a.slug}` : a.externalUrl || `/articles/${a.slug}`,
       category: social ? "Social and video" : folder?.name || "",

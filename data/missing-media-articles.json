@@ -338,5 +338,41 @@
     "language": "Vietnamese",
     "country": "Vietnam",
     "sourceRow": 0
+  },
+  {
+    "id": "missing-media-dzrj-rekta-2027",
+    "title": "Rekta with Jessica David, DZRJ 810 AM and Radyo Bandido TV",
+    "summary": "Marites Allen live on Rekta with Jessica David, talking about the Year of the Fire Sheep 2027.",
+    "outlet": "DZRJ 810 AM / Radyo Bandido TV",
+    "author": "Jessica David",
+    "url": "https://www.youtube.com/watch?v=MrLw_IRTuOE",
+    "imageUrl": "/images/press/dzrj-rekta-jessica-david-2027.jpg",
+    "year": 2027,
+    "month": 1,
+    "day": 2,
+    "displayDate": "2 Jan 2027",
+    "publishedYear": 2027,
+    "watch": true,
+    "language": "English",
+    "country": "Philippines",
+    "sourceRow": 0
+  },
+  {
+    "id": "missing-media-onenews-big-story-2026-12-31",
+    "title": "The Big Story: Marites Allen on the Year of the Fire Sheep 2027",
+    "summary": "Marites Allen joined The Big Story on ONE News on 31 December 2026 to talk about the Year of the Fire Sheep.",
+    "outlet": "ONE News",
+    "author": "Pauline Verzosa",
+    "url": "https://www.youtube.com/watch?v=w51XDp7egeQ",
+    "imageUrl": "/images/press/onenews-big-story-2027.jpg",
+    "year": 2027,
+    "month": 12,
+    "day": 31,
+    "displayDate": "31 Dec 2026",
+    "publishedYear": 2026,
+    "watch": true,
+    "language": "English",
+    "country": "Philippines",
+    "sourceRow": 0
   }
 ]

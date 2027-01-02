@@ -18,6 +18,7 @@ export type MissingMediaRow = {
   language: string;
   country: string;
   sourceRow: number;
+  summary?: string;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -54,7 +55,7 @@ export function missingMediaArticle(row: MissingMediaRow): Article {
     id: row.id,
     slug: row.id,
     title: headline,
-    excerpt: headline,
+    excerpt: row.summary || headline,
     body: `<p>${escapeText(headline)}</p>`,
     featuredImageId: null,
     author: row.author || row.outlet,
