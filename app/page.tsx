@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getCachedFaqs, getCachedHome, getCachedPageCopy, getCachedPricing, getCachedServices, getCachedSettings, getCachedTestimonials } from "@/lib/cms/content";
 import { mapServicesForHome } from "@/lib/cms/map-services";
 import { HOME_SERVICES } from "@/lib/site-data";
+import { HERO_PORTRAIT, safePortraitUrl } from "@/lib/portraits";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
 import HomeClient from "./home-client";
 
@@ -60,8 +61,8 @@ export default async function HomePage() {
           ctaLabel: heroPayload.ctaLabel || "Book Consultation",
           ctaHref: heroPayload.ctaHref || "/book",
           rating: heroPayload.rating || "4.9 · 1,200+ verified reviews",
-          imageUrl: heroPayload.imageUrl || "/images/zip/marites-1.webp",
-          imageAlt: heroPayload.imageAlt || "Marites Allen, Feng Shui Master"
+          imageUrl: safePortraitUrl(heroPayload.imageUrl, HERO_PORTRAIT.src),
+          imageAlt: heroPayload.imageAlt || HERO_PORTRAIT.alt
         }}
         stats={(statsSection?.payload.items as Array<{ value: string; label: string }>) || undefined}
         closing={

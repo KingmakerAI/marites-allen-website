@@ -10,6 +10,8 @@ import { mediaPageVideos, undatedMedia } from "@/lib/ma-videos";
 import { pickLatestStory } from "@/lib/media-latest";
 import { repostsForOriginal, vietnamRepostSummary } from "@/lib/media-reposts";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { pressconGroups } from "@/lib/presscon";
+import { HERO_PORTRAIT, isBannedPortrait } from "@/lib/portraits";
 import MediaClient, { type PressItem } from "./media-client";
 
 const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -88,7 +90,7 @@ export default async function MediaPage({
       placeholder: a.tags.includes("placeholder"),
       day: storyDay(a.displayDate),
       kind: "story" as const,
-      imageUrl: a.imageUrl,
+      imageUrl: a.imageUrl && isBannedPortrait(a.imageUrl) ? HERO_PORTRAIT.src : a.imageUrl,
       reposts: social ? [] : repostsForOriginal(a.externalUrl || "")
     };
   });
@@ -148,6 +150,7 @@ export default async function MediaPage({
           year={year}
           undated={undatedMedia()}
           repostSummary={repostSummary}
+          pressconGroups={pressconGroups()}
         />
       </Suspense>
     </>

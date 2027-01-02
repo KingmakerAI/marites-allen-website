@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { EXP_MODES, EXP_SERVICES } from "@/lib/booking-data";
 import { emailOk, localOf, makeWeekdayDates, TIME_SLOTS } from "@/lib/site-data";
+import { HERO_PORTRAIT } from "@/lib/portraits";
 
 export default function BookingExperiencePage() {
   const [step, setStep] = useState(0);
@@ -92,7 +93,7 @@ export default function BookingExperiencePage() {
             {step === 0 && (
               <div>
                 <div style={{ position: "relative", height: 180, borderRadius: 18, overflow: "hidden", marginBottom: 14 }}>
-                  <Image src="/images/zip/marites-1.webp" alt="Marites Allen" fill style={{ objectFit: "cover", objectPosition: "50% 15%" }} />
+                  <Image src={HERO_PORTRAIT.src} alt={HERO_PORTRAIT.alt} fill style={{ objectFit: "cover", objectPosition: "50% 12%" }} />
                 </div>
                 <h2 className="font-display" style={{ fontSize: 24, color: "#143d31", margin: "0 0 8px" }}>
                   Fewer taps to your consultation

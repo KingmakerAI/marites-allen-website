@@ -1,9 +1,10 @@
 import type { PageCopy } from "./page-copy-types";
+import { ABOUT_PORTRAIT, MEET_PORTRAIT, safeAboutPortraitUrl, safePortraitUrl } from "../portraits";
 
 export function mergePageCopy(raw?: Partial<PageCopy> | null): PageCopy {
   const d = DEFAULT_PAGE_COPY;
   if (!raw) return structuredClone(d);
-  return {
+  const merged: PageCopy = {
     about: { ...d.about, ...raw.about, sections: raw.about?.sections || d.about.sections },
     destara: { ...d.destara, ...raw.destara, features: raw.destara?.features || d.destara.features, facts: raw.destara?.facts || d.destara.facts },
     frigga: {
@@ -46,6 +47,13 @@ export function mergePageCopy(raw?: Partial<PageCopy> | null): PageCopy {
       videos: raw.mediaPage?.videos || d.mediaPage.videos
     }
   };
+  const aboutImage = merged.about.imageUrl;
+  merged.about.imageUrl = safeAboutPortraitUrl(aboutImage);
+  if (merged.about.imageUrl === ABOUT_PORTRAIT.src && aboutImage !== ABOUT_PORTRAIT.src) {
+    merged.about.imageAlt = ABOUT_PORTRAIT.alt;
+  }
+  merged.home.aboutImageUrl = safePortraitUrl(merged.home.aboutImageUrl, MEET_PORTRAIT.src);
+  return merged;
 }
 
 export const DEFAULT_PAGE_COPY: PageCopy = {
@@ -105,8 +113,8 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
       { label: "Notable work", value: "Chinese Astrology: Decode the Zodiac" },
       { label: "App", value: "Destara (2026)" }
     ],
-    imageUrl: "/images/zip/marites-1.webp",
-    imageAlt: "Marites Allen",
+    imageUrl: "/images/presscon/2026/45_2026-11-27_ManilaHouse.webp",
+    imageAlt: "Marites Allen smiles by the gold Christmas tree with her hands in front of her.",
     ctaTitle: "Work with Marites Allen",
     ctaBody: "Book a personal, home/office, or business consultation directly online.",
     ctaLabel: "Book Consultation",
@@ -484,7 +492,7 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
     aboutBody:
       "Dubbed the Real Feng Shui Queen, Marites Allen is the first Filipina Master in Feng Shui, guiding business leaders, celebrities and families for over three decades from Manila to London.",
     aboutCta: "Read her full story →",
-    aboutImageUrl: "/images/zip/marites-2.webp",
+    aboutImageUrl: "/images/presscon/2026/45_2026-11-27_ManilaHouse.webp",
     speakingLabel: "Corporate clients & speaking engagements",
     speakingClients: [
       "Accenture",

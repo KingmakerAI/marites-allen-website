@@ -59,6 +59,6 @@ describe("vietnam.vn reposts and social posts", () => {
       ["held-social-050", "held-social-051", "held-social-052"].includes(item.id)
     );
     expect(blackFrames).toHaveLength(3);
-    expect(blackFrames.every((item) => item.imageUrl === "/images/zip/marites-1.webp")).toBe(true);
+    expect(blackFrames.every((item) => item.imageUrl === "/images/presscon/2026/01_2026-10-12_SPACES.webp")).toBe(true);
   });
 });

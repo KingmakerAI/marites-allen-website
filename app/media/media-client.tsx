@@ -13,7 +13,11 @@ import { emailOk } from "@/lib/site-data";
 import { UndatedMediaList } from "@/components/year-videos";
 import type { YearVideo } from "@/lib/ma-videos";
 import { publicationSortValue } from "@/lib/media-latest";
-const MEDIA_FALLBACK_IMAGE = "/images/zip/marites-1.webp";
+import { PressconGallery } from "@/components/presscon-gallery";
+import type { PressconGroup } from "@/lib/presscon";
+import { HERO_PORTRAIT } from "@/lib/portraits";
+
+const MEDIA_FALLBACK_IMAGE = HERO_PORTRAIT.src;
 
 export type PressItem = {
   year: number;
@@ -430,7 +434,8 @@ export default function MediaPage({
   category = "",
   year = "",
   undated = [],
-  repostSummary
+  repostSummary,
+  pressconGroups = []
 }: {
   press: PressItem[];
   undated?: YearVideo[];
@@ -445,6 +450,7 @@ export default function MediaPage({
   category?: string;
   year?: string;
   repostSummary?: { repostCount: number; languageCount: number };
+  pressconGroups?: PressconGroup[];
 }) {
   const [pressName, setPressName] = useState("");
   const [pressOutlet, setPressOutlet] = useState("");
@@ -884,6 +890,7 @@ export default function MediaPage({
             Instagram press clips →
           </Link>
         </p>
+        {!selectedCategory && !selectedYear && pressconGroups.length ? <PressconGallery groups={pressconGroups} /> : null}
         {latest && !selectedCategory && !selectedYear ? (
           <div style={{ marginBottom: 28 }}>
             <p

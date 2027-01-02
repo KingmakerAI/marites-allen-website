@@ -99,6 +99,7 @@ export default async function EventsPage() {
             whenLabel: formatArchiveDate(item.date),
             whereLabel: item.venue || undefined,
             href: match?.source || undefined,
+            photosHref: `/media#presscon-${item.date}`,
             placeholder: item.status === "placeholder"
           };
         })}
