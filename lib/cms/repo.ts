@@ -6,6 +6,7 @@ import { mergePageCopy } from "./page-copy-defaults";
 import type { PageCopy } from "./page-copy-types";
 import { mergeCebuEvents } from "@/lib/events/cebu-nustar-2026";
 import { mergeCodeEvents } from "@/lib/events/fire-sheep-vip";
+import { mergePublic2027Events } from "@/lib/events/public-2027-events";
 import { assemblePublishedArticles } from "@/lib/media-fixes";
 import { mutateStore, readStore } from "./store";
 import { missingZnews2027Articles, znews2027Articles } from "./znews-2027";
@@ -320,7 +321,7 @@ export async function deletePricing(id: string) {
 export async function listEvents(publishedOnly = false) {
   const stored = (await readStore()).events.filter((event) => !publishedOnly || event.status === "published");
   // Read-time only. A Blob row with the same id or slug is left untouched.
-  return mergeCebuEvents(mergeCodeEvents(stored)).sort((a, b) => a.sortOrder - b.sortOrder);
+  return mergePublic2027Events(mergeCebuEvents(mergeCodeEvents(stored))).sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function saveEvent(row: CmsEvent) {

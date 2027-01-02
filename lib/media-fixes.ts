@@ -3,6 +3,7 @@ import { applyCoverageFiling, missingCoverageArticles } from "@/lib/fire-sheep-c
 import { extraMediaArticles, normalizeStoryTitle, normalizeStoryUrl } from "@/lib/forecast-archive";
 import { missingMediaArticles } from "@/lib/missing-media";
 import { missingHeldSocialArticles } from "@/lib/held-social";
+import { repairPublicMediaUrl } from "@/lib/legacy-links";
 
 const SALLAN_TITLE = "Marites Allen's World of Feng Shui";
 const SALLAN_URL = "http://edwinsallan.blogspot.com/2009/12/world-of-feng-shui.html";
@@ -30,7 +31,10 @@ export function applyMediaFixes(stored: Article[]): Article[] {
     }
     fixed.push(applyCoverageFiling(article));
   }
-  return fixed;
+  return fixed.map((article) => ({
+    ...article,
+    externalUrl: repairPublicMediaUrl(article.externalUrl || "", article.slug)
+  }));
 }
 
 const ABS_CBN_2027_URL =
@@ -99,7 +103,10 @@ export function assemblePublishedArticles(stored: Article[]): Article[] {
   const withAbs = appendOnce([...fixed, ...extras], absCbn2027Story());
   const withCoverage = missingCoverageArticles(withAbs).reduce(appendOnce, withAbs);
   const withMissing = missingMediaArticles(withCoverage).reduce(appendOnce, withCoverage);
-  return oneDestaraColumn(missingHeldSocialArticles(withMissing).reduce(appendOnce, withMissing));
+  return oneDestaraColumn(missingHeldSocialArticles(withMissing).reduce(appendOnce, withMissing)).map((article) => ({
+    ...article,
+    externalUrl: repairPublicMediaUrl(article.externalUrl || "", article.slug)
+  }));
 }
 
 function isFacebookProfile(article: Article) {

@@ -16,6 +16,8 @@ type Props = {
   whatsappLabel: string;
   messengerLabel: string;
   submitHint: string;
+  feeLines?: { id: string; name: string; priceLabel: string; currency: string }[];
+  readingHours?: string;
 };
 
 export function BookEnquirySection({
@@ -29,7 +31,9 @@ export function BookEnquirySection({
   preferTalkHeading,
   whatsappLabel,
   messengerLabel,
-  submitHint
+  submitHint,
+  feeLines = [],
+  readingHours
 }: Props) {
   const [success, setSuccess] = useState(false);
 
@@ -78,6 +82,26 @@ export function BookEnquirySection({
           >
             {intro}
           </p>
+          {readingHours ? (
+            <p style={{ fontSize: 14, lineHeight: 1.55, color: "#e6c680", margin: "0 0 10px", maxWidth: 400 }}>
+              Destiny Reading hours: {readingHours}.
+            </p>
+          ) : null}
+          {feeLines.length ? (
+            <div style={{ margin: "0 0 12px", maxWidth: 400 }}>
+              <p style={{ fontSize: 13, fontWeight: 700, color: "#e6c680", margin: "0 0 6px" }}>Fees and currency</p>
+              <ul style={{ margin: 0, paddingLeft: 18, color: "#c7ddd2", fontSize: 14, lineHeight: 1.55 }}>
+                {feeLines.map((line) => (
+                  <li key={line.id}>
+                    {line.name}: {line.priceLabel}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ fontSize: 13, lineHeight: 1.5, color: "#c7ddd2", margin: "8px 0 0" }}>
+                Other consultation fees are confirmed after the enquiry. Prices above are the fees already published on this site.
+              </p>
+            </div>
+          ) : null}
           {introSecondary ? (
             <p
               style={{

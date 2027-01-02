@@ -3,6 +3,7 @@ import { CMS_TAGS, getPageCopy, getPageBySlug, listEvents, listFaqs, listHomeSec
 import { ensureSeeded } from "./seed";
 import type { SiteSettings } from "./types";
 import { FAQ_DATA, FRIGGA_SOCIAL_LINKS, SOCIAL_LINKS } from "../site-data";
+import { rewritePublicValue } from "../public-copy";
 import { isReservedPageSlug } from "./reserved-slugs";
 
 async function withSeed<T>(fn: () => T | Promise<T>) {
@@ -46,14 +47,14 @@ export const getCachedArticles = unstable_cache(
   // The cache key is this callback's source plus these parts, not the body of
   // publishedArticles(). Vercel keeps that entry across deploys, so a change to
   // how stories are assembled has to bump the key or /media keeps the old list.
-  ["cms-articles-v13"],
+  ["cms-articles-v17"],
   // Longer TTL: each miss downloads the full private CMS blob (Hobby transfer quota).
   { revalidate: 3600, tags: [CMS_TAGS.articles] }
 );
 
 export const getCachedEvents = unstable_cache(
   async () => withSeed(() => listEvents(true)),
-  ["cms-events"],
+  ["cms-events-v2"],
   { revalidate: 300, tags: [CMS_TAGS.events] }
 );
 
@@ -91,14 +92,14 @@ export const getCachedFaqs = unstable_cache(
 );
 
 export const getCachedHome = unstable_cache(
-  async () => withSeed(async () => (await listHomeSections()).filter((s) => s.enabled)),
-  ["cms-home"],
+  async () => rewritePublicValue(await withSeed(async () => (await listHomeSections()).filter((s) => s.enabled))),
+  ["cms-home-v2"],
   { revalidate: 300, tags: [CMS_TAGS.home] }
 );
 
 export const getCachedPageCopy = unstable_cache(
-  async () => withSeed(() => getPageCopy()),
-  ["cms-page-copy"],
+  async () => rewritePublicValue(await withSeed(() => getPageCopy())),
+  ["cms-page-copy-v3"],
   { revalidate: 3600, tags: [CMS_TAGS.pageCopy] }
 );
 

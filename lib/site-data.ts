@@ -16,7 +16,7 @@ export const HOME_SERVICES = [
     duration: "45–60 min",
     includes: [
       "Personalized BaZi & zodiac analysis",
-      "Lucky directions, colors & dates",
+      "Favourable directions, colours and dates",
       "Written action plan + 14-day follow-up"
     ]
   },
@@ -31,7 +31,7 @@ export const HOME_SERVICES = [
     includes: [
       "Floor-plan & compass assessment",
       "Room-by-room enhancement plan",
-      "Cure & placement recommendations"
+      "Placement recommendations"
     ]
   },
   {
@@ -70,7 +70,7 @@ export const DESTARA_BENEFITS = [
   },
   {
     title: "Daily Feng Shui guidance",
-    desc: "Know what the day favors for luck, timing and decisions."
+    desc: "Know what the day favours for timing and decisions."
   },
   {
     title: "Practical tips you can use",
@@ -275,7 +275,7 @@ export function zodiacFromYear(year: number) {
     "Dragon",
     "Snake",
     "Horse",
-    "Goat"
+    "Sheep"
   ];
   return animals[((year % 12) + 12) % 12];
 }
@@ -283,21 +283,21 @@ export function zodiacFromYear(year: number) {
 export function zodiacNote(sign: string) {
   const notes: Record<string, string> = {
     Rat: "In the Year of the Fire Horse, flexibility and steady effort open new doors for you.",
-    Ox: "Peach Blossom energy favors your relationships and social luck this year.",
+    Ox: "Peach Blossom energy favours your relationships and social connections this year.",
     Tiger: "Bold, well-timed moves are rewarded, and your action plan will show you when.",
-    Rabbit: "A year to nurture harmony at home and protect your energy.",
+    Rabbit: "A year to nurture harmony at home and steady your energy.",
     Dragon: "The Future Prosperity Star supports long-term growth and rising influence.",
     Snake: "Quietly favorable. Wise planning now compounds into lasting rewards.",
     Horse: "Your year of visibility and momentum, so prepare to move decisively.",
-    Goat: "Prosperity flows when you enhance your lucky sectors, and we'll show you how.",
+    Sheep: "Prosperity flows when you enhance your favourable sectors, and we will show you how.",
     Monkey: "Opportunity is abundant; timing and placement make the difference.",
     Rooster: "Romance and connection are highlighted, so align your space to receive them.",
-    Dog: "Guard against friction and lean into peace-and-harmony cures this year.",
-    Pig: "A year to consolidate luck and build steady, protected abundance."
+    Dog: "Guard against friction and lean into peace and harmony this year.",
+    Pig: "A year to consolidate gains and build steady progress."
   };
   return (
     notes[sign] ||
-    "Your full reading reveals your lucky months, colors and directions for 2026."
+    "Your full reading reveals your favourable months, colours and directions for 2026."
   );
 }
 

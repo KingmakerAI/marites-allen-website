@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
+import { listArticles } from "@/lib/cms/repo";
 import { getCachedArticles, getCachedEvents, getCachedPublishedPages } from "@/lib/cms/content";
+import { znews2027Articles } from "@/lib/cms/znews-2027";
 import { forecastYears } from "@/lib/forecast-archive";
 import { PUBLIC_ROUTES, SITE_URL } from "@/lib/seo";
 
@@ -7,10 +9,15 @@ const FORECAST_YEARS = ["2024", "2025", "2026", "2027"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  const [articles, events, extraPages] = await Promise.all([
+  const [articles, events, extraPages, stored] = await Promise.all([
     getCachedArticles(),
     getCachedEvents(),
-    getCachedPublishedPages()
+    getCachedPublishedPages(),
+    listArticles({ status: "published" })
+  ]);
+  const publicArticleSlugs = new Set([
+    ...stored.map((article) => article.slug),
+    ...znews2027Articles().map((article) => article.slug)
   ]);
 
   return [
@@ -38,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: row.year === 2027 ? 0.8 : 0.5
     })),
-    ...articles.map((article) => ({
+    ...articles.filter((article) => publicArticleSlugs.has(article.slug)).map((article) => ({
       url: `${SITE_URL}/articles/${article.slug}`,
       lastModified: article.updatedAt ? new Date(article.updatedAt) : lastModified,
       changeFrequency: "monthly" as const,

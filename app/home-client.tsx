@@ -8,6 +8,9 @@ import { SiteHeader } from "@/components/site-header";
 import { HOME_SERVICES } from "@/lib/site-data";
 import type { HomeExtrasCopy } from "@/lib/cms/page-copy-types";
 import { cms } from "@/lib/cms/cms-attr";
+import { HomeLatestNews } from "@/components/home-latest-news";
+import type { HomeNewsItem } from "@/lib/home-latest-news";
+import { HERO_NEW } from "@/lib/public-copy";
 
 const HomeBelowFold = dynamic(() => import("./home-below-fold"), {
   loading: () => <div style={{ minHeight: 480 }} aria-hidden />
@@ -36,7 +39,8 @@ export default function HomePage({
   stats,
   closing,
   extras,
-  showServices = true
+  showServices = true,
+  latestNews = []
 }: {
   faqs?: HomeFaq[];
   services?: typeof HOME_SERVICES;
@@ -46,6 +50,7 @@ export default function HomePage({
   closing?: HomeClosing;
   extras?: HomeExtrasCopy;
   showServices?: boolean;
+  latestNews?: HomeNewsItem[];
 }) {
   const pressLabel = extras?.pressLabel || "As featured in";
   const pressBadge = extras?.pressBadge || "Forbes · Tatler · ANC";
@@ -111,7 +116,7 @@ export default function HomePage({
                 margin: "20px 0 16px"
               }}
             >
-              {hero?.heading || "Transform your luck, home & destiny"}
+              {hero?.heading || HERO_NEW}
             </h1>
             <p style={{ fontSize: "clamp(16px,1.6vw,19px)", lineHeight: 1.6, color: "#c7ddd2", margin: "0 0 12px", maxWidth: 520 }}>
               {hero?.subheading || (
@@ -244,6 +249,8 @@ export default function HomePage({
           <span style={{ fontSize: 12, fontWeight: 700, color: "#143d31" }}>See all press →</span>
         </div>
       </Link>
+
+      <HomeLatestNews items={latestNews} />
 
       <HomeBelowFold
         faqs={faqs}

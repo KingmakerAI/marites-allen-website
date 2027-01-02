@@ -164,13 +164,13 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
     ],
     collectionsLabel: "Collections",
     collectionsHeading: "Charms for every intention",
-    collectionsBody: "Each collection targets a specific area of luck, chosen to match your chart and the year's energies.",
+    collectionsBody: "Each collection is chosen for a specific area of life, to match your chart and the year ahead.",
     collections: [
       { id: "wealth", title: "Wealth Amulets", desc: "Coins, ingots and wealth deities to activate abundance." },
       { id: "love", title: "Love & Harmony", desc: "Peach Blossom charms and pairs for relationships." },
-      { id: "health", title: "Health & Longevity", desc: "Wu Lou, Medicine Buddha and metal cures." },
+      { id: "health", title: "Health and Longevity", desc: "Wu Lou, Medicine Buddha and metal pieces." },
       { id: "career", title: "Career & Success", desc: "Mystic knots and dragon motifs for advancement." },
-      { id: "protection", title: "Protection", desc: "Shields, rhino and elephant charms to deflect harm." },
+      { id: "protection", title: "Safekeeping", desc: "Shields, rhino and elephant charms for daily wear." },
       { id: "travel", title: "Travel & Mentors", desc: "Amulets to attract helpful people and safe passage." },
       { id: "jewellery", title: "Charmed Jewellery", desc: "Bracelets, rings and pendants worn daily." },
       { id: "home", title: "Home & Décor", desc: "Scarves, wraps and pieces that dress your space." }
@@ -508,7 +508,7 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
     pressBadge: "Forbes · Tatler · ANC",
     pressNames: ["Forbes", "Tatler", "Manila Bulletin", "Manila Times", "ANC"],
     destaraBadge1: "New",
-    destaraBadge2: "Beta testing now",
+    destaraBadge2: "Live on destara.app and Google Play. App Store coming soon.",
     destaraHeading: "The future of Feng Shui, in your pocket",
     destaraBody:
       "Destara is an AI Destiny Guide trained on 30 years of Marites Allen's Feng Shui expertise. It's free to use, with no email and no sign-up. Just open it and ask.",

@@ -39,7 +39,7 @@ export const BOOK_MODES = [
   {
     id: "business",
     title: "Business or Commercial",
-    desc: "Office, premises, launch timing and business luck.",
+    desc: "Office, premises, launch timing and business decisions.",
     recommended: false
   },
   {

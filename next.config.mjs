@@ -26,7 +26,21 @@ const nextConfig = {
       },
       { source: "/presskit", destination: "/press-kit", permanent: false },
       { source: "/press-kit.pdf", destination: "/press-kit", permanent: false },
-      { source: "/downloads/press-kit.pdf", destination: "/press-kit", permanent: false }
+      { source: "/downloads/press-kit.pdf", destination: "/press-kit", permanent: false },
+      { source: "/marites-allen-show", destination: "/media", permanent: true },
+      { source: "/marites-allen-show/", destination: "/media", permanent: true },
+      { source: "/presss/mark-your-calendars-the-supermoon-season-of-2025", destination: "/articles/marites-allen-blog-2025-10", permanent: true },
+      { source: "/presss/mark-your-calendars-the-supermoon-season-of-2025/", destination: "/articles/marites-allen-blog-2025-10", permanent: true },
+      { source: "/presss/how-to-make-the-most-of-new-lunar-year", destination: "/articles/daily-tribune-2025-2", permanent: true },
+      { source: "/presss/how-to-make-the-most-of-new-lunar-year/", destination: "/articles/daily-tribune-2025-2", permanent: true },
+      { source: "/presss/chinese-new-year-feng-shui-expert-advises-beauty-queens-to-be-like-a-snake", destination: "/articles/inquirer-net-2025-1", permanent: true },
+      { source: "/presss/chinese-new-year-feng-shui-expert-advises-beauty-queens-to-be-like-a-snake/", destination: "/articles/inquirer-net-2025-1", permanent: true },
+      { source: "/presss/meet-feng-shui-master-ms-marites-allen-bandila", destination: "/media", permanent: true },
+      { source: "/presss/meet-feng-shui-master-ms-marites-allen-bandila/", destination: "/media", permanent: true },
+      { source: "/presss/the-year-of-the-rat-good-and-bad-2", destination: "/media", permanent: true },
+      { source: "/presss/the-year-of-the-rat-good-and-bad-2/", destination: "/media", permanent: true },
+      { source: "/presss/have-you-got-your-own-dzi", destination: "/media", permanent: true },
+      { source: "/presss/have-you-got-your-own-dzi/", destination: "/media", permanent: true }
     ];
   },
   async headers() {

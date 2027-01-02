@@ -110,7 +110,7 @@ const LIVE_HOME_SECTIONS = [
     enabled: true,
     sortOrder: 1,
     payload: {
-      heading: "Transform your luck, home & destiny",
+      heading: "Feng Shui guidance for your home, work and the year ahead",
       subheading:
         "Private consultations with the Philippines' Feng Shui Queen, the first Filipina Master in Feng Shui, who has advised business leaders and families from Manila to London.",
       highlight: "the Philippines' Feng Shui Queen",

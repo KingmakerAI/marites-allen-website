@@ -55,7 +55,7 @@ export default function HomeBelowFold({
   const friggaRegions = extras?.friggaRegions?.length ? extras.friggaRegions : FRIGGA_REGIONS;
   const aboutImageUrl = extras?.aboutImageUrl || "/images/zip/marites-2.webp";
   const destaraBadge1 = extras?.destaraBadge1 || "New";
-  const destaraBadge2 = extras?.destaraBadge2 || "Beta testing now";
+  const destaraBadge2 = extras?.destaraBadge2 || "Live on destara.app and Google Play. App Store coming soon.";
   const destaraHeading = extras?.destaraHeading || "The future of Feng Shui, in your pocket";
   const destaraBody =
     extras?.destaraBody ||
