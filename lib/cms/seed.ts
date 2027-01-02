@@ -18,7 +18,7 @@ import { allowEphemeralWrites, endEphemeralWrites, mutateStore, mutateStoreIfCha
 import { ensureOwnerAccounts } from "./auth";
 import type { Article, CmsEvent, CmsPage, SiteSettings } from "./types";
 import { znews2027Articles, znewsSheepImage } from "./znews-2027";
-import { ABOUT_PORTRAIT, HERO_PORTRAIT, MEET_PORTRAIT, RETIRED_ABOUT_PORTRAIT, isBannedPortrait } from "../portraits";
+import { ABOUT_PORTRAIT, HERO_PORTRAIT, MEET_PORTRAIT, isBannedPortrait, isRetiredAboutPortrait } from "../portraits";
 
 const PRESS: Array<Pick<Article, "outlet" | "excerpt" | "ctaLabel" | "externalUrl" | "year" | "month">> = [
   { year: 2026, month: 2, outlet: "Manila Times", excerpt: "Destara AI: a long-planned Destiny App bridging ancient wisdom and modern technology.", ctaLabel: "Read article", externalUrl: "https://www.manilatimes.net" },
@@ -233,12 +233,7 @@ async function ensureLiveDefaults() {
     const rewriteBannedCopy = (copy: typeof store.pageCopy | typeof store.pageCopyDraft) => {
       if (!copy) return false;
       let rewritten = false;
-      if (
-        copy.about?.imageUrl &&
-        (isBannedPortrait(copy.about.imageUrl) ||
-          copy.about.imageUrl === RETIRED_ABOUT_PORTRAIT ||
-          (copy.about.imageUrl === ABOUT_PORTRAIT.src && /christmas tree/i.test(copy.about.imageAlt || "")))
-      ) {
+      if (copy.about?.imageUrl && (isBannedPortrait(copy.about.imageUrl) || isRetiredAboutPortrait(copy.about.imageUrl))) {
         copy.about.imageUrl = ABOUT_PORTRAIT.src;
         copy.about.imageAlt = ABOUT_PORTRAIT.alt;
         rewritten = true;

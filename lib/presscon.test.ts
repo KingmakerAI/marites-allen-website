@@ -4,7 +4,6 @@ import {
   ABOUT_PORTRAIT,
   HERO_PORTRAIT,
   MEET_PORTRAIT,
-  RETIRED_ABOUT_PORTRAIT,
   isBannedPortrait,
   safeAboutPortraitUrl,
   safePortraitUrl
@@ -35,7 +34,8 @@ describe("retired studio portraits", () => {
     expect(safePortraitUrl("/images/presscon/2026/01_2026-10-12_SPACES.webp", HERO_PORTRAIT.src)).toBe(
       HERO_PORTRAIT.src
     );
-    expect(safeAboutPortraitUrl(RETIRED_ABOUT_PORTRAIT)).toBe(ABOUT_PORTRAIT.src);
-    expect(ABOUT_PORTRAIT.src).toBe("/images/presscon/2026/16_2026-11-27_ManilaHouse.webp");
+    expect(safeAboutPortraitUrl("/images/presscon/2026/30_2026-11-27_ManilaHouse.webp")).toBe(ABOUT_PORTRAIT.src);
+    expect(safeAboutPortraitUrl("/images/presscon/2026/16_2026-11-27_ManilaHouse.webp")).toBe(ABOUT_PORTRAIT.src);
+    expect(ABOUT_PORTRAIT.src).toBe("/images/presscon/2026/45_2026-11-27_ManilaHouse.webp");
   });
 });

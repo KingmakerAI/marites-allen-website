@@ -49,10 +49,7 @@ export function mergePageCopy(raw?: Partial<PageCopy> | null): PageCopy {
   };
   const aboutImage = merged.about.imageUrl;
   merged.about.imageUrl = safeAboutPortraitUrl(aboutImage);
-  if (
-    merged.about.imageUrl === ABOUT_PORTRAIT.src &&
-    (aboutImage !== ABOUT_PORTRAIT.src || /christmas tree/i.test(merged.about.imageAlt || ""))
-  ) {
+  if (merged.about.imageUrl === ABOUT_PORTRAIT.src && aboutImage !== ABOUT_PORTRAIT.src) {
     merged.about.imageAlt = ABOUT_PORTRAIT.alt;
   }
   merged.home.aboutImageUrl = safePortraitUrl(merged.home.aboutImageUrl, MEET_PORTRAIT.src);
@@ -116,8 +113,8 @@ export const DEFAULT_PAGE_COPY: PageCopy = {
       { label: "Notable work", value: "Chinese Astrology: Decode the Zodiac" },
       { label: "App", value: "Destara (2026)" }
     ],
-    imageUrl: "/images/presscon/2026/16_2026-11-27_ManilaHouse.webp",
-    imageAlt: "Marites Allen smiles while speaking into a microphone in front of The 60-Year Return screen.",
+    imageUrl: "/images/presscon/2026/45_2026-11-27_ManilaHouse.webp",
+    imageAlt: "Marites Allen smiles by the gold Christmas tree with her hands in front of her.",
     ctaTitle: "Work with Marites Allen",
     ctaBody: "Book a personal, home/office, or business consultation directly online.",
     ctaLabel: "Book Consultation",
